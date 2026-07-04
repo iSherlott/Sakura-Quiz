@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>助詞マスター — Quiz de Partículas N5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;800&family=Zen+Maru+Gothic:wght@400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --washi:#F4EEDD; --washi-deep:#EAE0C5; --ink:#2B2A26; --ink-soft:#5C5A50;
+    --sumi-red:#AE3B33; --sumi-red-deep:#8C2C26; --sakura:#E8AEBA; --sakura-deep:#D98FA0;
+    --bamboo:#5C7A5E; --bamboo-deep:#425F44; --indigo:#34465C; --gold:#B08D4F;
+    --amber:#C48A2E;
+    --line:rgba(43,42,38,0.14); --shadow:0 18px 40px -16px rgba(43,42,38,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: radial-gradient(circle at 10% 6%, rgba(232,174,186,0.32), transparent 40%),
+                radial-gradient(circle at 92% 88%, rgba(92,122,94,0.16), transparent 45%), var(--washi);
+    background-attachment:fixed; color:var(--ink); font-family:'Inter',sans-serif;
+    min-height:100vh; padding:32px 16px 80px; position:relative; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(43,42,38,0.025) 39px),
+                       repeating-linear-gradient(90deg, transparent, transparent 38px, rgba(43,42,38,0.025) 39px);
+    pointer-events:none; z-index:0;
+  }
+  .petal{ position:fixed; top:-5%; width:13px; height:13px; background:var(--sakura); border-radius:0 60% 0 60%;
+    opacity:0.5; pointer-events:none; z-index:1; animation:fall linear infinite; }
+  @keyframes fall{ to{ transform: translateY(110vh) rotate(300deg); } }
+  @media (prefers-reduced-motion: reduce){ .petal{ animation:none; display:none; } }
+
+  .wrap{ max-width:720px; margin:0 auto; position:relative; z-index:2; }
+  header.top{ text-align:center; margin-bottom:26px; }
+  .eyebrow{ font-family:'Zen Maru Gothic',sans-serif; font-size:12.5px; letter-spacing:.16em; color:var(--sumi-red);
+    text-transform:uppercase; margin-bottom:6px; }
+  h1.jp{ font-family:'Shippori Mincho',serif; font-weight:800; font-size:clamp(30px,6.5vw,46px); margin:0 0 4px;
+    letter-spacing:.04em; }
+  .sub{ font-size:13.5px; color:var(--ink-soft); }
+
+  .card{ background:#FBF8F0; border:1px solid var(--line); border-radius:4px; box-shadow:var(--shadow);
+    padding:32px 30px; position:relative; animation:riseIn .4s cubic-bezier(.2,.8,.2,1); }
+  @keyframes riseIn{ from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:translateY(0);} }
+  .card::before{ content:""; position:absolute; left:0; top:26px; bottom:26px; width:3px;
+    background:linear-gradient(var(--sumi-red), var(--sakura)); }
+
+  .start-card p{ line-height:1.65; font-size:14.5px; color:var(--ink-soft); margin-bottom:14px; }
+  .rules-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:14px 0 20px; }
+  @media(max-width:520px){ .rules-grid{ grid-template-columns:1fr; } }
+  .rule-chip{ background:var(--washi); border:1px solid var(--line); border-radius:3px; padding:11px 13px;
+    font-size:12.5px; line-height:1.5; color:var(--ink-soft); }
+  .rule-chip b{ color:var(--ink); font-family:'JetBrains Mono',monospace; }
+
+  .round-size{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:6px 0 20px; }
+  @media(max-width:520px){ .round-size{ grid-template-columns:repeat(2,1fr); } }
+  .size-btn{ background:var(--washi); border:1.5px solid var(--line); border-radius:3px; padding:12px 6px;
+    text-align:center; cursor:pointer; font-family:'Inter',sans-serif; transition:all .15s ease; }
+  .size-btn:hover{ border-color:var(--sumi-red); }
+  .size-btn.sel{ background:var(--sumi-red); border-color:var(--sumi-red-deep); color:#fff; }
+  .size-btn .n{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:18px; display:block; }
+  .size-btn .l{ font-size:10.5px; opacity:.8; }
+  .size-btn.sel .l{ color:var(--sakura); }
+
+  .particle-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(76px,1fr)); gap:8px; margin:14px 0 22px; }
+  .p-chip{ background:var(--washi); border:1px solid var(--line); border-radius:3px; padding:10px 4px;
+    text-align:center; font-family:'JetBrains Mono',monospace; }
+  .p-chip .glyph{ font-size:19px; font-weight:700; color:var(--sumi-red); font-family:'Shippori Mincho',serif; }
+  .p-chip .cnt{ font-size:10px; color:var(--ink-soft); margin-top:2px; }
+  .start-btn, .restart-btn{
+    background:var(--sumi-red); color:#fff; border:none; padding:13px 28px; border-radius:3px;
+    font-size:14.5px; font-weight:600; cursor:pointer; font-family:'Inter',sans-serif; width:100%;
+  }
+  .start-btn:hover, .restart-btn:hover{ background:var(--sumi-red-deep); }
+  .cheat-toggle, .reset-toggle{
+    background:transparent; border:1.5px solid var(--ink); color:var(--ink); padding:11px 22px;
+    border-radius:3px; font-size:13.5px; font-weight:600; cursor:pointer; width:100%; margin-top:10px;
+  }
+  .cheat-toggle:hover{ background:var(--ink); color:var(--washi); }
+  .reset-toggle{ border-color:var(--sumi-red); color:var(--sumi-red-deep); }
+  .reset-toggle:hover{ background:var(--sumi-red); color:#fff; }
+  .reset-toggle.confirming{ background:var(--sumi-red); color:#fff; }
+
+  .cheatsheet{ display:none; margin-top:20px; border-top:1px dashed var(--line); padding-top:18px; }
+  .cheatsheet.show{ display:block; }
+  .cs-row{ display:flex; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); align-items:flex-start; }
+  .cs-row:last-child{ border-bottom:none; }
+  .cs-glyph{ font-family:'Shippori Mincho',serif; font-size:20px; font-weight:800; color:var(--sumi-red);
+    width:34px; flex-shrink:0; }
+  .cs-text{ font-size:13px; line-height:1.5; color:var(--ink-soft); }
+  .cs-text b{ color:var(--ink); }
+
+  .hud{ position:sticky; top:10px; z-index:5; display:flex; justify-content:center; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .hud-pill{
+    background:var(--ink); color:var(--washi); padding:8px 16px; border-radius:20px;
+    font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; box-shadow:var(--shadow);
+    display:flex; gap:6px; align-items:center;
+  }
+  .hud-pill .lbl{ color:var(--sakura); font-family:'Inter',sans-serif; font-weight:500; font-size:11px; }
+  .hud-pill.streak-on{ background:var(--sumi-red); }
+  .hud-pill.timer-pill{ min-width:92px; justify-content:center; }
+  .hud-pill.timer-low{ background:var(--sumi-red); animation:pulse .6s ease infinite alternate; }
+  @keyframes pulse{ from{transform:scale(1);} to{transform:scale(1.06);} }
+
+  .timer-bar-bg{ height:6px; background:var(--washi-deep); border-radius:3px; overflow:hidden; margin:-6px 0 18px; }
+  .timer-bar-fill{ height:100%; background:linear-gradient(90deg,var(--bamboo),var(--amber),var(--sumi-red));
+    border-radius:3px; transition:width .2s linear; }
+
+  .progress-label{ text-align:center; font-size:12px; color:var(--ink-soft); margin-bottom:6px; }
+  .run-bar-bg{ height:5px; background:var(--washi-deep); border-radius:3px; overflow:hidden; margin:0 auto 20px; max-width:340px; }
+  .run-bar-fill{ height:100%; background:var(--bamboo); border-radius:3px; transition:width .3s ease; }
+
+  .q-meta{ font-family:'Shippori Mincho',serif; font-size:13px; color:var(--sumi-red); letter-spacing:.06em; margin-bottom:12px; }
+  .q-text{ font-size:19px; line-height:1.8; margin-bottom:10px; font-weight:600; font-family:'Zen Maru Gothic',sans-serif; }
+  .q-text .blank{ display:inline-block; min-width:38px; border-bottom:2.5px solid var(--sumi-red); text-align:center; }
+
+  .hint-row{ display:flex; align-items:center; gap:10px; margin-bottom:22px; flex-wrap:wrap; }
+  .hint-btn{
+    background:var(--washi); border:1.5px dashed var(--gold); color:var(--gold); border-radius:20px;
+    padding:7px 14px; font-size:12px; font-weight:600; cursor:pointer; font-family:'Inter',sans-serif;
+  }
+  .hint-btn:hover{ background:#fbf3e2; }
+  .hint-btn.active{ background:var(--gold); color:#fff; border-style:solid; }
+  .q-translation{ font-size:13px; color:var(--ink-soft); font-style:italic; }
+
+  .options{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .opt{ text-align:center; background:var(--washi); border:1.5px solid var(--line); border-radius:3px; padding:16px;
+    font-size:20px; font-family:'Shippori Mincho',serif; font-weight:700; color:var(--ink); cursor:pointer;
+    transition:all .16s ease; }
+  .opt:hover:not(:disabled){ border-color:var(--sumi-red); background:#fff; transform:translateY(-1px); }
+  .opt:focus-visible{ outline:2px solid var(--indigo); outline-offset:2px; }
+  .opt:disabled{ cursor:default; }
+  .opt.correct{ background:rgba(92,122,94,0.18); border-color:var(--bamboo); color:var(--bamboo-deep); }
+  .opt.wrong{ background:rgba(174,59,51,0.14); border-color:var(--sumi-red); color:var(--sumi-red-deep); }
+
+  .feedback{ margin-top:18px; padding:14px 16px; border-radius:3px; font-size:13.5px; line-height:1.55; display:none; }
+  .feedback.show{ display:block; animation:riseIn .3s ease; }
+  .feedback.ok{ background:rgba(92,122,94,0.14); border:1px solid var(--bamboo); color:#2f4030; }
+  .feedback.bad{ background:rgba(174,59,51,0.1); border:1px solid var(--sumi-red); color:#5e2420; }
+  .feedback .pts{ font-family:'JetBrains Mono',monospace; font-weight:700; }
+
+  .nav-row{ display:flex; justify-content:flex-end; margin-top:22px; }
+  .next-btn{ background:var(--ink); color:var(--washi); border:none; padding:12px 24px; border-radius:3px;
+    font-size:14px; font-weight:600; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .25s ease; }
+  .next-btn.show{ opacity:1; pointer-events:auto; }
+  .next-btn:hover{ background:var(--sumi-red); }
+
+  .result{ text-align:center; }
+  .seal{ width:110px; height:110px; margin:0 auto 16px; border-radius:50%; background:var(--sumi-red);
+    display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px -8px rgba(174,59,51,.55);
+    transform:rotate(-6deg) scale(0); animation:stamp .5s cubic-bezier(.2,1.4,.4,1) forwards .2s; }
+  @keyframes stamp{ to{ transform:rotate(-6deg) scale(1); } }
+  .seal span{ font-family:'Shippori Mincho',serif; color:#fff; font-size:26px; font-weight:800; }
+  .result h2{ font-family:'Shippori Mincho',serif; font-size:26px; margin:6px 0 2px; }
+  .score-line{ color:var(--ink-soft); font-size:14.5px; margin-bottom:8px; }
+
+  .points-summary{ display:flex; justify-content:center; gap:10px; margin:18px 0 6px; flex-wrap:wrap; }
+  .points-big{ background:var(--ink); color:var(--washi); border-radius:4px; padding:16px 26px; min-width:130px; }
+  .points-big .num{ font-family:'JetBrains Mono',monospace; font-size:28px; font-weight:700; color:#fff; }
+  .points-big .lbl{ font-size:11px; color:var(--sakura); margin-top:2px; }
+  .points-small{ background:var(--washi); border:1px solid var(--line); border-radius:4px; padding:16px 22px; min-width:106px; }
+  .points-small .num{ font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:700; }
+  .points-small .lbl{ font-size:11px; color:var(--ink-soft); margin-top:2px; }
+
+  .section-title{ text-align:left; font-family:'Shippori Mincho',serif; font-size:15.5px; margin:26px 0 12px; }
+
+  .mastery-row{ display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); text-align:left; }
+  .mastery-row:last-child{ border-bottom:none; }
+  .m-glyph{ font-family:'Shippori Mincho',serif; font-size:19px; font-weight:800; color:var(--sumi-red); width:56px; flex-shrink:0; text-align:center; }
+  .m-name{ font-size:12px; color:var(--ink-soft); width:64px; flex-shrink:0; }
+  .m-bar-bg{ flex:1; height:8px; background:var(--washi-deep); border-radius:4px; overflow:hidden; }
+  .m-bar-fill{ height:100%; border-radius:4px; }
+  .m-pct{ width:40px; text-align:right; font-size:12.5px; font-weight:700; flex-shrink:0; }
+  .m-level{ width:52px; text-align:right; font-size:10.5px; font-weight:700; text-transform:uppercase; flex-shrink:0; letter-spacing:.03em; }
+  .lvl-alto{ color:var(--bamboo-deep); }
+  .lvl-medio{ color:var(--amber); }
+  .lvl-baixo{ color:var(--sumi-red); }
+
+  .weak-callout{ text-align:left; background:rgba(174,59,51,0.06); border:1px solid rgba(174,59,51,.3);
+    border-radius:3px; padding:14px 16px; font-size:13.5px; line-height:1.6; margin:18px 0; }
+  .weak-callout b{ color:var(--sumi-red-deep); }
+
+  .review-list{ text-align:left; display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+  .review-item{ padding:10px 12px; border-radius:3px; background:var(--washi); border:1px solid var(--line); font-size:13px; }
+  .review-item .rline1{ font-family:'Zen Maru Gothic',sans-serif; font-weight:600; margin-bottom:3px; }
+  .review-item .rline2{ color:var(--ink-soft); }
+
+  .history-row{ display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--ink-soft);
+    padding:8px 0; border-bottom:1px solid var(--line); text-align:left; }
+  .history-row:last-child{ border-bottom:none; }
+  .bar-bg{ flex:1; height:6px; background:var(--washi-deep); border-radius:3px; margin:0 12px; overflow:hidden; }
+  .bar-fill{ height:100%; background:linear-gradient(90deg,var(--sakura-deep),var(--sumi-red)); border-radius:3px; }
+  .pct{ font-weight:700; color:var(--ink); }
+
+  .tip-box{ text-align:left; background:var(--washi); border:1px solid var(--line); border-radius:3px;
+    padding:14px 16px; font-size:13px; line-height:1.6; margin-top:8px; }
+  .empty-note{ text-align:center; color:var(--ink-soft); font-size:13px; margin-top:6px; }
+
+  footer.foot{ text-align:center; margin-top:28px; font-size:12px; color:var(--ink-soft); opacity:.7; }
+
+
+  /* dashboard do menu */
+  .dash-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
+  @media(max-width:520px){ .dash-stats{ grid-template-columns:repeat(2,1fr); } }
+  .d-stat{ background:var(--washi); border:1px solid var(--line); border-radius:3px; padding:12px 8px; text-align:center; }
+  .d-stat .num{ font-family:'JetBrains Mono',monospace; font-size:19px; font-weight:700; color:var(--sumi-red-deep); }
+  .d-stat .lbl{ font-size:10.5px; color:var(--ink-soft); margin-top:2px; }
+  .spark-wrap{ background:var(--washi); border:1px solid var(--line); border-radius:3px; padding:10px 12px 6px; margin-bottom:14px; }
+  .spark-lbl{ font-size:10.5px; color:var(--ink-soft); margin-bottom:4px; }
+  .spark{ width:100%; height:34px; display:block; }
+  .dash-sub{ font-size:12px; font-weight:600; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em; margin:4px 0 6px; text-align:left; }
+  .dash-divider{ border-top:1px dashed var(--line); margin:20px 0 18px; }
+
+  /* botão desistir (HUD) */
+  .hud-pill.giveup{ background:transparent; border:1.5px solid rgba(43,42,38,.35); color:var(--ink-soft);
+    cursor:pointer; box-shadow:none; user-select:none; }
+  .hud-pill.giveup:hover{ border-color:var(--sumi-red); color:var(--sumi-red-deep); }
+  .hud-pill.giveup.confirm{ background:var(--sumi-red); border-color:var(--sumi-red-deep); color:#fff; }
+
+  /* furigana */
+  ruby rt{ font-size:0.5em; color:var(--ink-soft); font-weight:500; }
+  .q-text ruby rt{ color:var(--sumi-red-deep); opacity:.75; }
+
+  /* prorrogação (grace) */
+  .grace-note{ margin-top:14px; padding:10px 14px; border-radius:3px; background:rgba(196,138,46,.12);
+    border:1px solid var(--gold); color:#6b5322; font-size:13px; line-height:1.5; display:none; }
+  .grace-note.show{ display:block; animation:riseIn .3s ease; }
+  .timer-bar-fill.grace{ background:var(--gold) !important; }
+
+  /* ===== MOBILE — somente celular (≤500px), não afeta tablet/desktop ===== */
+  @media (max-width: 500px){
+    .options{ grid-template-columns:1fr; }
+    body.in-quiz{ padding:10px 12px calc(96px + env(safe-area-inset-bottom)); }
+    body.in-quiz header.top, body.in-quiz footer.foot{ display:none; }
+    body.in-quiz .wrap{ min-height:100dvh; display:flex; flex-direction:column; }
+    body.in-quiz #quizArea{ flex:1; display:flex; flex-direction:column; }
+    body.in-quiz #quizArea > .card{ flex:1; padding:24px 20px; }
+    body.in-quiz .hud{ top:6px; }
+    body.in-quiz .nav-row{
+      position:fixed; left:0; right:0; bottom:0; margin:0;
+      padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+      background:rgba(251,248,240,.97); border-top:1px solid var(--line);
+      box-shadow:0 -8px 24px -12px rgba(43,42,38,.35); z-index:20;
+      justify-content:stretch;
+    }
+    body.in-quiz .next-btn{ width:100%; padding:15px; font-size:15px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">JLPT N5 対策</div>
+    <h1 class="jp">助詞マスター</h1>
+    <div class="sub" id="subTitle">Banco de questões de partículas — contra o relógio, com combos</div>
+  </header>
+  <div id="quizArea"></div>
+  <footer class="foot">は・が・を・に・で・と・も・の・から/まで・か/や — 五百問、頑張って！</footer>
+</div>
+
+<script>
+// Banco de questões N5 — partículas. Q(cat, texto, tradução, partícula correta, distratores, explicação)
+function Q(cat, text, tr, correctP, distractors, exp){ return {cat, text, tr, correctP, distractors, exp}; }
+
+const BANK = [];
+function add(q){ BANK.push(q); }
+
+/* ============================================================= は ==== */
+const EXP_WA_TOPIC = 'は marca o tópico da frase — sobre quem/o que estamos falando.';
+[
+ ['私___学生です。','Eu sou estudante.',['が','を','に'],'は marca o tópico "eu" — de quem estamos falando.'],
+ ['これ___私の本です。','Isto é o meu livro.',['を','の','で'],'は introduz o tópico "isto".'],
+ ['今日___寒いです。','Hoje está frio.',['が','に','と'],'は marca "hoje" como o tópico da frase.'],
+ ['田中さん___先生です。','O Sr. Tanaka é professor.',['の','を','で'],'は apresenta quem é o tópico: 田中さん.'],
+ ['彼___日本人です。','Ele é japonês.',['が','に','を'],'は marca o tópico "ele" em uma frase de identificação.'],
+ ['あなた___アメリカ人ですか。','Você é americano?',['が','を','に'],'は marca "você" como tópico da pergunta.'],
+ ['私の名前___田中です。','Meu nome é Tanaka.',['が','の','を'],'は apresenta "meu nome" como tópico.'],
+ ['この店___静かです。','Esta loja é silenciosa.',['を','で','に'],'は marca "esta loja" como tópico da descrição.'],
+ ['母___料理が上手です。','Minha mãe é boa em cozinhar.',['を','に','で'],'は marca o tópico (mãe); a habilidade leva が — estrutura AはBが.'],
+ ['日本___きれいな国です。','O Japão é um país bonito.',['が','を','の'],'は marca "Japão" como tópico da frase descritiva.'],
+ ['この映画___面白くないです。','Este filme não é interessante.',['を','に','が'],'は marca o tópico; em frases negativas, は é a escolha natural.'],
+ ['兄___銀行で働いています。','Meu irmão mais velho trabalha em um banco.',['を','に','の'],'は marca "meu irmão" como o tópico sobre quem falamos.'],
+].forEach(([t,tr,d,e])=>add(Q('は',t,tr,'は',d,e)));
+
+// pessoas × profissões
+const PESSOAS=[['私','Eu'],['父','Meu pai'],['母','Minha mãe'],['兄','Meu irmão mais velho'],['姉','Minha irmã mais velha'],['田中さん','O Sr. Tanaka'],['山田さん','O Sr. Yamada'],['友達','Meu amigo'],['彼','Ele'],['彼女','Ela']];
+const PROFS=[['学生','estudante'],['医者','médico(a)'],['会社員','funcionário(a) de empresa'],['銀行員','bancário(a)'],['先生','professor(a)']];
+for(let i=0;i<15;i++){
+  const p=PESSOAS[i%PESSOAS.length], pr=PROFS[(i+1+Math.floor(i/10))%PROFS.length];
+  add(Q('は',`${p[0]}___${pr[0]}です。`,`${p[1]} ${p[1]==='Eu'?'sou':'é'} ${pr[1]}.`,'は',['を','に','で'],EXP_WA_TOPIC));
+}
+// coisa は adjetivo
+[
+ ['この本','面白い','Este livro é interessante.'],['この店','新しい','Esta loja é nova.'],
+ ['この町','きれい','Esta cidade é bonita.'],['そのかばん','高い','Essa bolsa é cara.'],
+ ['その映画','長い','Esse filme é longo.'],['私の部屋','小さい','Meu quarto é pequeno.'],
+ ['日本語','難しい','O japonês é difícil.'],['この問題','簡単','Esta questão é fácil.'],
+ ['この犬','かわいい','Este cachorro é fofo.'],['このお茶','熱い','Este chá está quente.'],
+ ['その山','高い','Aquela montanha é alta.'],['この歌','有名','Esta música é famosa.'],
+].forEach(([s,a,tr])=>add(Q('は',`${s}___${a}です。`,tr,'は',['を','に','で'],EXP_WA_TOPIC)));
+// onde fica X
+[['トイレ','o banheiro'],['駅','a estação'],['銀行','o banco'],['病院','o hospital'],['郵便局','o correio'],['出口','a saída']]
+ .forEach(([s,tr])=>add(Q('は',`${s}___どこですか。`,`Onde fica ${tr}?`,'は',['を','で','に'],'は marca o tópico da pergunta de localização: "quanto a X, onde fica?"')));
+// tempo/estado
+[
+ ['今日___忙しいです。','Hoje estou ocupado.'],['明日___暇です。','Amanhã estou livre.'],
+ ['月曜日___休みです。','Segunda-feira é folga.'],['冬___寒いです。','O inverno é frio.'],
+ ['夏___暑いです。','O verão é quente.'],
+].forEach(([t,tr])=>add(Q('は',t,tr,'は',['を','に','で'],EXP_WA_TOPIC)));
+
+/* ============================================================= が ==== */
+[
+ ['部屋に猫___います。','Há um gato no quarto.',['は','を','で'],'Com いる/ある (existência), o sujeito é marcado por が.'],
+ ['誰___来ましたか。','Quem veio?',['は','を','に'],'Em perguntas com "quem/o quê" como sujeito, usa-se が, não は.'],
+ ['雨___降っています。','Está chovendo.',['を','に','へ'],'雨 (chuva) é o sujeito do verbo 降る — leva が.'],
+ ['机の上に本___あります。','Há um livro sobre a mesa.',['は','を','で'],'あります (existência de coisas) pede が no sujeito.'],
+ ['頭___痛いです。','Minha cabeça dói.',['は','に','を'],'Em expressões de sensação física, a parte do corpo leva が.'],
+ ['私は日本語___わかります。','Eu entendo japonês.',['を','に','の'],'Com わかる (entender), o que se entende é marcado por が, não を.'],
+ ['私はコーヒー___好きです。','Eu gosto de café.',['を','に','と'],'Com 好き (gostar), o objeto gostado leva が, não を.'],
+ ['何___欲しいですか。','O que você quer?',['を','に','の'],'Com 欲しい (querer algo), o objeto desejado leva が.'],
+ ['私は新しい車___欲しいです。','Eu quero um carro novo.',['を','に','の'],'欲しい pede が no objeto desejado.'],
+ ['見て！空___とてもきれいです。','Olha! O céu está muito bonito.',['は','を','に'],'Ao apresentar informação nova/exclamativa, o sujeito leva が.'],
+ ['私は犬___怖いです。','Eu tenho medo de cachorros.',['を','に','と'],'Com adjetivos de sentimento como 怖い, o objeto do sentimento leva が.'],
+ ['ドアの前に子供___います。','Há uma criança na frente da porta.',['は','を','で'],'います (existência de seres vivos) pede が no sujeito.'],
+].forEach(([t,tr,d,e])=>add(Q('が',t,tr,'が',d,e)));
+
+const EXP_GA_EXIST = 'Com あります/います (existência), o sujeito leva が.';
+[
+ ['机の上','sobre a mesa','時計','um relógio'],['かばんの中','dentro da bolsa','ペン','uma caneta'],
+ ['冷蔵庫の中','na geladeira','卵','ovos'],['テーブルの上','na mesa','りんご','uma maçã'],
+ ['庭','no jardim','花','flores'],['箱の中','dentro da caixa','お金','dinheiro'],
+ ['引き出しの中','dentro da gaveta','写真','uma foto'],
+].forEach(([pj,pt,tj,tt])=>add(Q('が',`${pj}に${tj}___あります。`,`Há ${tt} ${pt}.`,'が',['は','を','で'],EXP_GA_EXIST)));
+[
+ ['公園','no parque','犬','um cachorro'],['木の上','em cima da árvore','鳥','um pássaro'],
+ ['教室','na sala de aula','学生','estudantes'],['駅','na estação','男の人','um homem'],
+ ['店','na loja','女の人','uma mulher'],['川','no rio','魚','peixes'],
+ ['家の前','na frente da casa','猫','um gato'],
+].forEach(([pj,pt,tj,tt])=>add(Q('が',`${pj}に${tj}___います。`,`Há ${tt} ${pt}.`,'が',['は','を','で'],EXP_GA_EXIST)));
+const EXP_GA_SUKI = 'Com 好き, o objeto do gosto leva が (nunca を).';
+[['音楽','música'],['映画','filmes'],['スポーツ','esportes'],['猫','gatos'],['日本料理','comida japonesa'],['旅行','viajar'],['夏','o verão'],['この歌','esta música']]
+ .forEach(([j,p])=>add(Q('が',`私は${j}___好きです。`,`Eu gosto de ${p}.`,'が',['を','に','と'],EXP_GA_SUKI)));
+const EXP_GA_JOUZU = 'Com 上手/下手 (bom/ruim em algo), a habilidade leva が.';
+[['田中さん','O Sr. Tanaka','歌','cantar'],['母','Minha mãe','料理','cozinhar'],['兄','Meu irmão','テニス','tênis'],['友達','Meu amigo','日本語','japonês'],['姉','Minha irmã','絵','desenhar']]
+ .forEach(([sj,sp,kj,kp])=>add(Q('が',`${sj}は${kj}___上手です。`,`${sp} é bom em ${kp}.`,'が',['を','に','で'],EXP_GA_JOUZU)));
+[
+ ['英語___わかりますか。','Você entende inglês?','わかる pede が no que é entendido.'],
+ ['この言葉___わかりません。','Não entendo esta palavra.','わかる pede が no que é (ou não) entendido.'],
+ ['新しい靴___欲しいです。','Quero sapatos novos.','欲しい pede が no objeto desejado.'],
+ ['時間___欲しいです。','Quero (ter) tempo.','欲しい pede が no que se deseja.'],
+ ['自転車___欲しいです。','Quero uma bicicleta.','欲しい pede が no objeto desejado.'],
+].forEach(([t,tr,e])=>add(Q('が',t,tr,'が',['を','に','の'],e)));
+[
+ ['何___ありますか。','O que há (ali)?','Pergunta com palavra interrogativa como sujeito pede が.'],
+ ['誰___いますか。','Quem está (ali)?','Pergunta com "quem" como sujeito pede が.'],
+ ['どれ___あなたの本ですか。','Qual é o seu livro?','どれ como sujeito da pergunta leva が.'],
+ ['だれ___先生ですか。','Quem é o professor?','Palavra interrogativa como sujeito pede が.'],
+].forEach(([t,tr,e])=>add(Q('が',t,tr,'が',['は','を','に'],e)));
+add(Q('が','雪___降っています。','Está nevando.','が',['を','に','へ'],'雪 (neve) é o sujeito de 降る — leva が, como a chuva.'));
+add(Q('が','風___強いです。','O vento está forte.','が',['を','に','で'],'Fenômeno natural apresentado como informação: sujeito com が.'));
+
+/* ============================================================= を ==== */
+[
+ ['私はパン___食べます。','Eu como pão.',['が','に','で'],'パン é o objeto direto do verbo 食べる — leva を.'],
+ ['音楽___聞きます。','Eu escuto música.',['が','と','の'],'音楽 é o objeto direto de 聞く — を.'],
+ ['公園___歩きます。','Eu caminho pelo parque.',['に','で','へ'],'Com verbos de movimento, を marca o espaço percorrido.'],
+ ['本___読みます。','Eu leio um livro.',['の','に','で'],'本 é objeto direto de 読む — を.'],
+ ['窓___開けます。','Eu abro a janela.',['が','へ','で'],'窓 é o objeto direto de 開ける — を.'],
+ ['テレビ___見ます。','Eu assisto TV.',['が','に','で'],'テレビ é o objeto direto de 見る — を.'],
+ ['手___洗います。','Eu lavo as mãos.',['に','で','が'],'手 é o objeto direto de 洗う — を.'],
+ ['鳥は空___飛びます。','Os pássaros voam pelo céu.',['に','で','へ'],'Com 飛ぶ (voar), を marca o espaço percorrido — o céu.'],
+ ['写真___撮ります。','Eu tiro fotos.',['が','に','で'],'写真 é o objeto direto de 撮る (tirar foto) — を.'],
+ ['橋___渡ります。','Eu atravesso a ponte.',['に','で','へ'],'Com 渡る (atravessar), を marca o espaço atravessado.'],
+ ['デパートで服___買います。','Eu compro roupas na loja de departamentos.',['が','に','の'],'服 é o objeto direto de 買う — を.'],
+ ['寝る前に電気___消します。','Antes de dormir, eu apago a luz.',['が','に','で'],'電気 é o objeto direto de 消す (apagar) — を.'],
+].forEach(([t,tr,d,e])=>add(Q('を',t,tr,'を',d,e)));
+
+const EXP_WO_OBJ = 'を marca o objeto direto do verbo.';
+[['すし','sushi'],['肉','carne'],['魚','peixe'],['野菜','legumes'],['りんご','uma maçã'],['ご飯','arroz'],['ラーメン','lámen'],['ケーキ','bolo'],['卵','ovos'],['朝ご飯','o café da manhã']]
+ .forEach(([j,p])=>add(Q('を',`${j}___食べます。`,`Eu como ${p}.`,'を',['が','に','で'],EXP_WO_OBJ)));
+[['水','água'],['お茶','chá'],['コーヒー','café'],['牛乳','leite'],['ジュース','suco']]
+ .forEach(([j,p])=>add(Q('を',`${j}___飲みます。`,`Eu bebo ${p}.`,'を',['が','に','で'],EXP_WO_OBJ)));
+[
+ ['新聞___読みます。','Eu leio o jornal.'],['雑誌___読みます。','Eu leio uma revista.'],
+ ['映画___見ます。','Eu vejo um filme.'],['アニメ___見ます。','Eu assisto anime.'],
+ ['手紙___書きます。','Eu escrevo uma carta.'],['名前___書きます。','Eu escrevo meu nome.'],
+ ['靴___買います。','Eu compro sapatos.'],['車___洗います。','Eu lavo o carro.'],
+ ['顔___洗います。','Eu lavo o rosto.'],['ラジオ___聞きます。','Eu escuto rádio.'],
+ ['ドア___開けます。','Eu abro a porta.'],['窓___閉めます。','Eu fecho a janela.'],
+ ['宿題___します。','Eu faço a lição de casa.'],['買い物___します。','Eu faço compras.'],
+ ['日本語___勉強します。','Eu estudo japonês.'],['歌___歌います。','Eu canto uma música.'],
+ ['ギター___弾きます。','Eu toco violão.'],['部屋___掃除します。','Eu limpo o quarto.'],
+ ['シャワー___浴びます。','Eu tomo banho de chuveiro.'],
+].forEach(([t,tr])=>add(Q('を',t,tr,'を',['が','に','で'],EXP_WO_OBJ)));
+const EXP_WO_MOV = 'Com verbos de movimento/saída, を marca o espaço percorrido ou o lugar de onde se sai.';
+[
+ ['道___歩きます。','Eu caminho pela rua.'],['川___泳ぎます。','Eu nado pelo rio.'],
+ ['公園___走ります。','Eu corro pelo parque.'],['山___歩きます。','Eu caminho pela montanha.'],
+ ['毎朝七時に家___出ます。','Toda manhã saio de casa às 7h.'],['大学___出ます。','Eu saio da universidade.'],
+].forEach(([t,tr])=>add(Q('を',t,tr,'を',['に','で','へ'],EXP_WO_MOV)));
+
+/* ============================================================= に ==== */
+[
+ ['七時___起きます。','Eu acordo às 7 horas.',['で','を','と'],'に marca o horário exato de uma ação.'],
+ ['学校___行きます。','Eu vou para a escola.',['で','を','が'],'に indica o destino do movimento (行く).'],
+ ['部屋___テレビがあります。','Há uma TV no quarto.',['で','を','と'],'に marca o local onde algo existe (com ある/いる).'],
+ ['友達___手紙を書きます。','Eu escrevo uma carta para o amigo.',['を','が','の'],'に marca o destinatário/alvo da ação — objeto indireto.'],
+ ['月曜日___テストがあります。','Há uma prova na segunda-feira.',['で','を','は'],'に marca o dia/momento em que o evento acontece.'],
+ ['椅子の上___猫がいます。','Há um gato em cima da cadeira.',['を','で','と'],'に marca o local de existência (いる).'],
+ ['毎朝、公園___行きます。','Toda manhã eu vou ao parque.',['で','を','が'],'に marca o destino do verbo 行く.'],
+ ['先生___質問します。','Eu pergunto ao professor.',['が','を','と'],'に marca a pessoa-alvo da ação de perguntar.'],
+ ['駅で電車___乗ります。','Eu embarco no trem na estação.',['を','で','が'],'乗る (embarcar) pede に no veículo — pegadinha clássica do N5!'],
+ ['日曜日に友達___会います。','No domingo eu encontro um amigo.',['を','と','が'],'会う (encontrar alguém) pede に na pessoa encontrada.'],
+ ['十時___寝ます。','Eu durmo às 10 horas.',['で','を','まで'],'に marca o horário exato de dormir.'],
+ ['壁___写真があります。','Há uma foto na parede.',['を','で','へ'],'に marca o local de existência de algo (ある).'],
+].forEach(([t,tr,d,e])=>add(Q('に',t,tr,'に',d,e)));
+
+const EXP_NI_TIME = 'に marca o momento exato (hora, dia, data) em que a ação acontece.';
+[
+ ['六時___起きます。','Eu acordo às 6h.'],['七時___朝ご飯を食べます。','Eu tomo café da manhã às 7h.'],
+ ['八時___家を出ます。','Eu saio de casa às 8h.'],['九時___学校へ行きます。','Eu vou à escola às 9h.'],
+ ['十一時___寝ます。','Eu durmo às 11h.'],['十二時___昼ご飯を食べます。','Eu almoço ao meio-dia.'],
+ ['月曜日___テニスをします。','Jogo tênis na segunda.'],['火曜日___日本語を勉強します。','Estudo japonês na terça.'],
+ ['水曜日___映画を見ます。','Vejo um filme na quarta.'],['土曜日___パーティーがあります。','Tem festa no sábado.'],
+ ['木曜日___病院へ行きます。','Vou ao hospital na quinta.'],
+].forEach(([t,tr])=>add(Q('に',t,tr,'に',['で','を','と'],EXP_NI_TIME)));
+const EXP_NI_DEST = 'に marca o destino de verbos de movimento (行く/来る/帰る).';
+[
+ ['銀行___行きます。','Eu vou ao banco.'],['病院___行きます。','Eu vou ao hospital.'],
+ ['スーパー___行きます。','Eu vou ao supermercado.'],['郵便局___行きます。','Eu vou ao correio.'],
+ ['図書館___行きます。','Eu vou à biblioteca.'],['海___行きます。','Eu vou à praia.'],
+ ['家___帰ります。','Eu volto para casa.'],['国___帰ります。','Eu volto para o meu país.'],
+ ['会社___行きます。','Eu vou à empresa.'],['京都___行きます。','Eu vou a Quioto.'],
+ ['プール___行きます。','Eu vou à piscina.'],['喫茶店___行きます。','Eu vou à cafeteria.'],
+ ['空港___行きます。','Eu vou ao aeroporto.'],
+].forEach(([t,tr])=>add(Q('に',t,tr,'に',['で','を','が'],EXP_NI_DEST)));
+const EXP_NI_EXIST = 'に marca o lugar onde algo/alguém existe (あります/います).';
+[
+ ['教室___机があります。','Há mesas na sala de aula.'],['庭___木があります。','Há uma árvore no jardim.'],
+ ['駅の前___店があります。','Há uma loja na frente da estação.'],['空___星があります。','Há estrelas no céu.'],
+ ['町___大きい病院があります。','Há um hospital grande na cidade.'],
+].forEach(([t,tr])=>add(Q('に',t,tr,'に',['で','を','と'],EXP_NI_EXIST)));
+[
+ ['バス___乗ります。','Eu pego o ônibus.','乗る pede に no veículo em que se embarca.'],
+ ['自転車___乗ります。','Eu ando de bicicleta.','乗る pede に — inclusive para bicicleta.'],
+ ['母___電話します。','Eu ligo para minha mãe.','に marca a pessoa para quem se liga.'],
+ ['友達___メールを送ります。','Eu mando e-mail para o amigo.','に marca o destinatário do envio.'],
+ ['先生___聞きます。','Eu pergunto ao professor.','聞く (perguntar a alguém) pede に na pessoa.'],
+ ['妹___プレゼントをあげます。','Eu dou um presente à minha irmã.','あげる pede に em quem recebe.'],
+ ['犬___水をあげます。','Eu dou água ao cachorro.','に marca quem recebe (o cachorro).'],
+ ['大阪___住んでいます。','Eu moro em Osaka.','住む (morar) pede に no lugar — não で!'],
+ ['東京___住んでいます。','Eu moro em Tóquio.','住む (morar) pede に no lugar — pegadinha clássica.'],
+].forEach(([t,tr,e])=>add(Q('に',t,tr,'に',['を','で','が'],e)));
+
+/* ============================================================= で ==== */
+[
+ ['図書館___勉強します。','Eu estudo na biblioteca.',['に','を','へ'],'で marca o local onde a ação (勉強する) acontece.'],
+ ['バス___行きます。','Eu vou de ônibus.',['に','を','と'],'で marca o meio de transporte usado.'],
+ ['家___晩ご飯を食べます。','Eu como o jantar em casa.',['に','を','が'],'で marca o local onde a ação de comer acontece.'],
+ ['ペン___書きます。','Eu escrevo com uma caneta.',['を','に','と'],'で marca o instrumento usado para a ação.'],
+ ['日本語___話します。','Eu falo em japonês.',['が','を','に'],'で marca o meio/idioma usado para se comunicar.'],
+ ['レストラン___昼ご飯を食べます。','Eu almoço no restaurante.',['に','を','へ'],'で marca o local da ação de comer.'],
+ ['一人___旅行します。','Eu viajo sozinho.',['が','を','に'],'で marca o modo/estado de uma ação: "sozinho".'],
+ ['三十分___終わります。','Termina em 30 minutos.',['に','まで','から'],'で marca a duração necessária para algo acontecer.'],
+ ['はさみ___紙を切ります。','Eu corto papel com a tesoura.',['を','に','が'],'で marca o instrumento (tesoura) usado na ação.'],
+ ['プール___泳ぎます。','Eu nado na piscina.',['に','を','へ'],'で marca o local onde a ação de nadar acontece.'],
+ ['みんな___歌を歌います。','Todos juntos cantamos uma música.',['が','を','に'],'で marca o modo da ação: "todos juntos".'],
+ ['電話___話します。','Eu falo pelo telefone.',['を','に','が'],'で marca o meio (telefone) usado para se comunicar.'],
+].forEach(([t,tr,d,e])=>add(Q('で',t,tr,'で',d,e)));
+
+const EXP_DE_LOC = 'で marca o lugar onde a AÇÃO acontece (diferente de に, que marca existência/destino).';
+[
+ ['図書館___本を読みます。','Eu leio livros na biblioteca.'],['学校___日本語を勉強します。','Estudo japonês na escola.'],
+ ['公園___子供が遊んでいます。','As crianças brincam no parque.'],['海___泳ぎます。','Eu nado no mar.'],
+ ['喫茶店___コーヒーを飲みます。','Tomo café na cafeteria.'],['家___音楽を聞きます。','Escuto música em casa.'],
+ ['デパート___靴を買います。','Compro sapatos na loja de departamentos.'],['教室___勉強します。','Estudo na sala de aula.'],
+ ['台所___料理します。','Cozinho na cozinha.'],['部屋___テレビを見ます。','Vejo TV no quarto.'],
+].forEach(([t,tr])=>add(Q('で',t,tr,'で',['に','を','へ'],EXP_DE_LOC)));
+const EXP_DE_WORK = 'で marca o lugar onde se trabalha (ação), enquanto 住む usa に.';
+[['レストラン','no restaurante'],['銀行','no banco'],['病院','no hospital'],['店','na loja'],['会社','na empresa'],['学校','na escola']]
+ .forEach(([j,p])=>add(Q('で',`${j}___働いています。`,`Eu trabalho ${p}.`,'で',['に','を','が'],EXP_DE_WORK)));
+const EXP_DE_TRANS = 'で marca o meio de transporte.';
+[['電車','trem'],['車','carro'],['自転車','bicicleta'],['タクシー','táxi'],['飛行機','avião'],['地下鉄','metrô']]
+ .forEach(([j,p])=>add(Q('で',`${j}___行きます。`,`Eu vou de ${p}.`,'で',['に','を','と'],EXP_DE_TRANS)));
+const EXP_DE_INST = 'で marca o instrumento/ferramenta usado na ação.';
+[
+ ['箸___食べます。','Eu como com hashi.'],['フォーク___食べます。','Eu como com garfo.'],
+ ['ナイフ___切ります。','Eu corto com a faca.'],['鉛筆___書きます。','Eu escrevo com lápis.'],
+ ['スプーン___食べます。','Eu como com colher.'],
+].forEach(([t,tr])=>add(Q('で',t,tr,'で',['を','に','が'],EXP_DE_INST)));
+const EXP_DE_MEIO = 'で marca o meio (idioma, mídia, canal) usado.';
+[
+ ['英語___話します。','Eu falo em inglês.'],['日本語___手紙を書きます。','Escrevo a carta em japonês.'],
+ ['テレビ___ニュースを見ます。','Vejo o noticiário pela TV.'],['ラジオ___音楽を聞きます。','Escuto música pelo rádio.'],
+].forEach(([t,tr])=>add(Q('で',t,tr,'で',['を','に','が'],EXP_DE_MEIO)));
+[
+ ['二人___行きます。','Vamos nós dois.','で marca o modo: "em dois".'],
+ ['家族___旅行します。','Viajo em família.','で marca o modo: "em família".'],
+ ['一時間___着きます。','Chego em uma hora.','で marca a duração necessária.'],
+].forEach(([t,tr,e])=>add(Q('で',t,tr,'で',['が','を','に'],e)));
+
+/* ============================================================= と ==== */
+[
+ ['友達___映画を見ます。','Eu assisto a um filme com um amigo.',['が','に','の'],'と indica companhia: "junto com o amigo".'],
+ ['パン___牛乳を買います。','Eu compro pão e leite.',['や','か','の'],'と liga uma lista fechada e completa de itens.'],
+ ['彼は「行きます」___言いました。','Ele disse: "Eu vou".',['は','を','に'],'と marca uma citação direta antes do verbo 言う.'],
+ ['妹___公園へ行きます。','Eu vou ao parque com minha irmã.',['の','が','を'],'と indica companhia na ação de ir.'],
+ ['犬___猫が好きです。','Eu gosto de cachorros e gatos.',['や','か','の'],'と liga os dois itens de forma completa/fechada.'],
+ ['兄___相撲を見ます。','Eu assisto sumô com meu irmão.',['が','に','で'],'と indica companhia: "junto com meu irmão".'],
+ ['コーヒー___紅茶と、どちらが好きですか。','Entre café e chá preto, qual você prefere?',['や','か','の'],'と liga os dois itens comparados.'],
+ ['母___買い物に行きます。','Eu vou às compras com minha mãe.',['の','が','を'],'と indica companhia.'],
+ ['家族___住んでいます。','Eu moro com a minha família.',['に','が','の'],'と indica companhia: morar "junto com" a família.'],
+ ['このケーキには卵___牛乳がいります。','Este bolo precisa de ovos e leite.',['や','か','の'],'と liga a lista completa dos ingredientes.'],
+ ['猫___遊びます。','Eu brinco com o gato.',['を','が','の'],'と indica companhia na brincadeira.'],
+ ['彼女は「はい」___答えました。','Ela respondeu: "Sim".',['を','に','が'],'と marca a citação direta antes de 答える.'],
+].forEach(([t,tr,d,e])=>add(Q('と',t,tr,'と',d,e)));
+
+const EXP_TO_COMP = 'と significa "junto com" — companhia na ação.';
+[
+ ['友達___遊びます。','Eu brinco com o amigo.'],['母___料理します。','Cozinho com minha mãe.'],
+ ['父___散歩します。','Passeio com meu pai.'],['兄___サッカーをします。','Jogo futebol com meu irmão.'],
+ ['姉___テレビを見ます。','Vejo TV com minha irmã.'],['彼女___レストランへ行きます。','Vou ao restaurante com ela.'],
+ ['先生___話します。','Converso com o professor.'],['犬___走ります。','Corro com o cachorro.'],
+ ['妹___歌います。','Canto com minha irmã mais nova.'],['家族___旅行します。','Viajo com a família.'],
+ ['友達___昼ご飯を食べます。','Almoço com o amigo.'],['田中さん___テニスをします。','Jogo tênis com o Sr. Tanaka.'],
+ ['友達___勉強します。','Estudo com o amigo.'],['母___病院へ行きます。','Vou ao hospital com minha mãe.'],
+ ['兄___川で泳ぎます。','Nado no rio com meu irmão.'],['姉___買い物します。','Faço compras com minha irmã.'],
+ ['彼___話しました。','Conversei com ele.'],['友達___写真を撮ります。','Tiro fotos com o amigo.'],
+ ['家族___晩ご飯を食べます。','Janto com a família.'],['子供___遊びます。','Brinco com as crianças.'],
+].forEach(([t,tr])=>add(Q('と',t,tr,'と',['が','を','の'],EXP_TO_COMP)));
+const EXP_TO_LIST = 'と liga itens de uma lista fechada/completa ("A e B, só isso").';
+[
+ ['パン___卵を買います。','Compro pão e ovos.'],['肉___野菜を食べます。','Como carne e legumes.'],
+ ['靴___かばんを買いました。','Comprei sapatos e uma bolsa.'],['ペン___ノートを使います。','Uso caneta e caderno.'],
+ ['犬___猫がいます。','Tenho um cachorro e um gato.'],['りんご___バナナを買います。','Compro maçã e banana.'],
+ ['塩___砂糖を買います。','Compro sal e açúcar.'],['兄___姉がいます。','Tenho um irmão e uma irmã mais velhos.'],
+ ['春___夏が好きです。','Gosto da primavera e do verão.'],['本___ペンをください。','Me dê o livro e a caneta, por favor.'],
+].forEach(([t,tr])=>add(Q('と',t,tr,'と',['や','か','の'],EXP_TO_LIST)));
+const EXP_TO_QUOTE = 'と marca a citação direta antes de verbos como 言う (dizer).';
+[
+ ['「おはよう」___言いました。','Disse: "Bom dia".'],['「さようなら」___言いました。','Disse: "Adeus".'],
+ ['「すみません」___言いました。','Disse: "Com licença".'],['「おやすみ」___言いました。','Disse: "Boa noite".'],
+ ['先生は「勉強してください」___言いました。','O professor disse: "Estudem, por favor".'],
+ ['田中さんは「行きたい」___言いました。','O Sr. Tanaka disse: "Quero ir".'],
+].forEach(([t,tr])=>add(Q('と',t,tr,'と',['を','に','は'],EXP_TO_QUOTE)));
+[
+ ['魚___肉を食べません。','Não como peixe nem carne.','と liga a lista fechada, mesmo em frases negativas.'],
+ ['水___氷をください。','Água e gelo, por favor.','と liga os dois itens pedidos.'],
+].forEach(([t,tr,e])=>add(Q('と',t,tr,'と',['や','か','の'],e)));
+
+/* ============================================================= も ==== */
+[
+ ['田中さんも学生です。私___学生です。','O Tanaka também é estudante. Eu também sou estudante.',['は','が','を'],'も substitui は quando se quer dizer "eu também".'],
+ ['あれもおいしかったです。これ___おいしいです。','Aquilo também era gostoso. Isto também é gostoso.',['の','を','に'],'も indica que isto também é gostoso.'],
+ ['田中さん___来ます。','O Sr. Tanaka também vem.',['が','を','で'],'も marca que Tanaka, além de outra pessoa, também vem.'],
+ ['彼___日本語を話します。','Ele também fala japonês.',['は','に','と'],'も indica "ele também".'],
+ ['明日___休みです。','Amanhã também é folga.',['は','が','を'],'も indica que amanhã também é folga.'],
+ ['私はすしが好きです。天ぷら___好きです。','Gosto de sushi. Também gosto de tempura.',['は','が','を'],'も indica que a tempura também é do agrado.'],
+ ['彼女___先生です。','Ela também é professora.',['は','を','に'],'も indica "ela também".'],
+ ['日曜日___働きます。','Eu trabalho aos domingos também.',['に','で','を'],'も indica que domingo também é dia de trabalho.'],
+ ['すみません、水___ください。','Com licença, água também, por favor.',['を','が','に'],'も indica "também" — além do que já foi pedido.'],
+ ['兄も背が高いです。弟___背が高いです。','O irmão mais velho é alto. O mais novo também.',['が','は','の'],'も indica que o mais novo também é alto.'],
+ ['私は犬___猫も好きです。','Gosto tanto de cachorros quanto de gatos.',['と','や','の'],'Estrutura AもBも: o primeiro item também leva も.'],
+ ['今日も暑いです。明日___暑いです。','Hoje também está quente. Amanhã também estará.',['は','が','を'],'も repete a informação para amanhã.'],
+].forEach(([t,tr,d,e])=>add(Q('も',t,tr,'も',d,e)));
+
+const EXP_MO = 'も significa "também" — substitui は/が quando a informação se repete.';
+[
+ ['田中さんも学生です。山田さん___学生です。','O Tanaka é estudante. O Yamada também é.'],
+ ['兄も会社員です。姉___会社員です。','Meu irmão é funcionário. Minha irmã também é.'],
+ ['父も先生です。母___先生です。','Meu pai é professor. Minha mãe também é.'],
+ ['彼も医者です。彼女___医者です。','Ele é médico. Ela também é.'],
+ ['彼も来ます。彼女___来ます。','Ele vem. Ela também vem.'],
+ ['私も行きます。友達___行きます。','Eu vou. Meu amigo também vai.'],
+ ['姉も歌います。妹___歌います。','Minha irmã mais velha canta. A mais nova também.'],
+ ['先生も忙しいです。学生___忙しいです。','O professor está ocupado. Os alunos também.'],
+ ['これもおいしいです。それ___おいしいです。','Isto é gostoso. Isso também é.'],
+ ['この本も面白いです。その本___面白いです。','Este livro é interessante. Esse também é.'],
+].forEach(([t,tr])=>add(Q('も',t,tr,'も',['は','が','を'],EXP_MO)));
+const EXP_MO_SUKI = 'も indica que este item também é do agrado, além do anterior.';
+[
+ ['私はすしが好きです。ラーメン___好きです。','Gosto de sushi. De lámen também.'],
+ ['私は犬が好きです。猫___好きです。','Gosto de cachorros. De gatos também.'],
+ ['私は映画が好きです。音楽___好きです。','Gosto de filmes. De música também.'],
+ ['私は夏が好きです。冬___好きです。','Gosto do verão. Do inverno também.'],
+ ['私はコーヒーが好きです。お茶___好きです。','Gosto de café. De chá também.'],
+ ['私はサッカーが好きです。野球___好きです。','Gosto de futebol. De beisebol também.'],
+ ['私はりんごが好きです。バナナ___好きです。','Gosto de maçã. De banana também.'],
+ ['私はアニメが好きです。漫画___好きです。','Gosto de anime. De mangá também.'],
+ ['私は海が好きです。山___好きです。','Gosto do mar. Da montanha também.'],
+ ['私はテニスが好きです。水泳___好きです。','Gosto de tênis. De natação também.'],
+].forEach(([t,tr])=>add(Q('も',t,tr,'も',['は','が','を'],EXP_MO_SUKI)));
+[
+ ['今日も雨です。明日___雨です。','Hoje chove. Amanhã também vai chover.'],
+ ['昨日も暑かったです。今日___暑いです。','Ontem estava quente. Hoje também está.'],
+ ['月曜日も忙しいです。火曜日___忙しいです。','Segunda é corrida. Terça também.'],
+ ['今日も晴れです。明日___晴れです。','Hoje está ensolarado. Amanhã também estará.'],
+ ['昨日も寒かったです。今日___寒いです。','Ontem estava frio. Hoje também está.'],
+].forEach(([t,tr])=>add(Q('も',t,tr,'も',['は','が','を'],EXP_MO)));
+const EXP_MO_MO = 'Estrutura AもBも: "tanto A quanto B". Os dois itens levam も.';
+[
+ ['私は肉___魚も食べます。','Como tanto carne quanto peixe.'],
+ ['兄は英語___日本語も話します。','Meu irmão fala tanto inglês quanto japonês.'],
+ ['うちには犬___猫もいます。','Em casa temos tanto cachorro quanto gato.'],
+ ['父___母も元気です。','Tanto meu pai quanto minha mãe estão bem.'],
+ ['朝___夜も勉強します。','Estudo tanto de manhã quanto à noite.'],
+ ['山___海も好きです。','Gosto tanto da montanha quanto do mar.'],
+].forEach(([t,tr])=>add(Q('も',t,tr,'も',['と','や','の'],EXP_MO_MO)));
+[
+ ['コーヒーをください。水___ください。','Um café, por favor. Água também, por favor.'],
+ ['パンをください。卵___ください。','Pão, por favor. Ovos também.'],
+ ['お茶をください。お菓子___ください。','Chá, por favor. Doces também.'],
+].forEach(([t,tr])=>add(Q('も',t,tr,'も',['を','が','に'],'も indica que o novo item também está sendo pedido, além do anterior.')));
+
+/* ============================================================= の ==== */
+[
+ ['これは私___本です。','Isto é o meu livro.',['は','を','が'],'の indica posse: "livro de mim" = meu livro.'],
+ ['田中さんは日本語___先生です。','O Sr. Tanaka é professor de japonês.',['を','に','で'],'の liga "japonês" e "professor", indicando a área.'],
+ ['音楽を聞く___が好きです。','Eu gosto de ouvir música.',['は','を','が'],'Esse の nominaliza o verbo 聞く, transformando a ação em substantivo.'],
+ ['これは彼___かばんです。','Esta é a bolsa dele.',['が','を','で'],'の indica posse: "bolsa dele".'],
+ ['東京___天気はどうですか。','Como está o tempo em Tóquio?',['で','に','を'],'の liga "Tóquio" a "tempo".'],
+ ['これは誰___傘ですか。','De quem é este guarda-chuva?',['が','を','は'],'の indica posse: "guarda-chuva de quem".'],
+ ['本を読む___が好きです。','Eu gosto de ler livros.',['が','を','は'],'の nominaliza 読む, permitindo usar が好きです depois.'],
+ ['東京___大学で勉強します。','Eu estudo na universidade de Tóquio.',['を','に','で'],'の liga dois substantivos: "Tóquio" e "universidade".'],
+ ['日本___車は高いです。','Os carros do Japão são caros.',['が','に','で'],'の liga "Japão" a "carros".'],
+ ['友達___家へ行きます。','Eu vou à casa do amigo.',['に','を','が'],'の indica posse: "casa do amigo".'],
+ ['泳ぐ___が好きです。','Eu gosto de nadar.',['を','が','は'],'の nominaliza 泳ぐ (nadar).'],
+ ['学校___先生は優しいです。','Os professores da escola são gentis.',['を','に','が'],'の liga "escola" a "professores".'],
+].forEach(([t,tr,d,e])=>add(Q('の',t,tr,'の',d,e)));
+
+const EXP_NO_POSSE = 'の indica posse: "de alguém".';
+[
+ ['私','minha','ペン','caneta'],['父','do meu pai','車','o carro'],['母','da minha mãe','かばん','a bolsa'],
+ ['兄','do meu irmão','自転車','a bicicleta'],['姉','da minha irmã','傘','o guarda-chuva'],
+ ['友達','do meu amigo','辞書','o dicionário'],['田中さん','do Sr. Tanaka','カメラ','a câmera'],
+ ['彼','dele','時計','o relógio'],['彼女','dela','靴','os sapatos'],['先生','do professor','本','o livro'],
+].forEach(([pj,pp,oj,op])=>add(Q('の',`これは${pj}___${oj}です。`,`Isto é ${op} ${pp}.`,'の',['は','を','が'],EXP_NO_POSSE)));
+const EXP_NO_NOUN = 'の liga dois substantivos: o primeiro caracteriza o segundo.';
+[
+ ['これは日本___食べ物です。','Isto é comida japonesa.'],['それは英語___本です。','Isso é um livro de inglês.'],
+ ['アニメ___歌が好きです。','Gosto de músicas de anime.'],['東京___地下鉄は便利です。','O metrô de Tóquio é prático.'],
+ ['ブラジル___コーヒーはおいしいです。','O café do Brasil é gostoso.'],['冬___花はきれいです。','As flores de inverno são bonitas.'],
+ ['春___天気は暖かいです。','O clima da primavera é ameno.'],['学校___図書館で勉強します。','Estudo na biblioteca da escola.'],
+ ['会社___人と話しました。','Conversei com uma pessoa da empresa.'],['日本___映画を見ます。','Vejo filmes japoneses.'],
+].forEach(([t,tr])=>add(Q('の',t,tr,'の',['を','に','が'],EXP_NO_NOUN)));
+const EXP_NO_NOMI = 'の nominaliza o verbo — transforma a ação em substantivo ("o ato de…").';
+[
+ ['食べる___が好きです。','Gosto de comer.'],['歌う___が好きです。','Gosto de cantar.'],
+ ['走る___が好きです。','Gosto de correr.'],['絵をかく___が好きです。','Gosto de desenhar.'],
+ ['旅行する___が好きです。','Gosto de viajar.'],['写真を撮る___が好きです。','Gosto de tirar fotos.'],
+].forEach(([t,tr])=>add(Q('の',t,tr,'の',['を','が','は'],EXP_NO_NOMI)));
+const EXP_NO_POS = 'Palavras de posição (上/下/中/前) ligam-se ao substantivo com の.';
+[
+ ['木___下に犬がいます。','Há um cachorro embaixo da árvore.'],
+ ['机___上にペンがあります。','Há uma caneta sobre a mesa.'],
+ ['かばん___中に本があります。','Há um livro dentro da bolsa.'],
+ ['ドア___前に人がいます。','Há uma pessoa na frente da porta.'],
+ ['家___近くに公園があります。','Há um parque perto de casa.'],
+].forEach(([t,tr])=>add(Q('の',t,tr,'の',['を','に','が'],EXP_NO_POS)));
+[
+ ['これは私___です。','Isto é meu.','の no final substitui o objeto já conhecido: "o meu".'],
+ ['そのかばんは母___です。','Essa bolsa é da minha mãe.','の substitui o objeto: "a da minha mãe".'],
+ ['あのペンは友達___です。','Aquela caneta é do meu amigo.','の substitui o objeto: "a do meu amigo".'],
+ ['犬___名前は何ですか。','Qual é o nome do cachorro?','の liga "cachorro" a "nome".'],
+ ['明日___天気はどうですか。','Como estará o tempo amanhã?','の liga "amanhã" a "tempo".'],
+].forEach(([t,tr,e])=>add(Q('の',t,tr,'の',['は','が','を'],e)));
+
+/* ======================================================== から/まで ==== */
+[
+ ['九時___五時まで働きます。','Eu trabalho das 9h às 5h.','から',['まで','に','で'],'から marca o ponto de partida no tempo: "desde as 9h".'],
+ ['家から駅___歩きます。','Eu caminho de casa até a estação.','まで',['から','に','を'],'まで marca o ponto final do trajeto: "até a estação".'],
+ ['月曜日___金曜日まで学校があります。','Tem aula de segunda a sexta.','から',['まで','に','の'],'から marca o início do período: "desde segunda".'],
+ ['東京から大阪___新幹線で行きます。','Vou de Tóquio até Osaka de trem-bala.','まで',['から','に','で'],'まで marca o destino final do trajeto.'],
+ ['二時___テストが終わります。','A prova vai até as 2h.','まで',['から','に','の'],'まで indica o limite final no tempo.'],
+ ['授業は九時___始まります。','A aula começa às 9h (a partir das 9h).','から',['まで','を','で'],'から marca o ponto de partida no tempo.'],
+ ['ここ___駅まで遠いですか。','Daqui até a estação é longe?','から',['まで','に','の'],'から marca o ponto de partida no espaço.'],
+ ['夏休みは七月___九月までです。','As férias de verão vão de julho a setembro.','から',['まで','に','で'],'から marca o início do período.'],
+ ['銀行は九時から三時___です。','O banco funciona das 9h às 3h.','まで',['から','に','の'],'まで marca o horário limite.'],
+ ['どこ___来ましたか。','De onde você veio?','から',['まで','に','を'],'から marca a origem do movimento.'],
+ ['駅___家まで十分かかります。','Da estação até em casa leva 10 minutos.','から',['まで','に','を'],'から marca o ponto de partida do trajeto.'],
+ ['朝___晩まで働きます。','Trabalho de manhã até a noite.','から',['まで','に','で'],'から marca o início do período.'],
+].forEach(([t,tr,c,d,e])=>add(Q('から/まで',t,tr,c,d,e)));
+
+const EXP_KARA = 'から marca o ponto de partida (tempo ou lugar): "desde/a partir de".';
+const EXP_MADE = 'まで marca o ponto final (tempo ou lugar): "até".';
+[
+ ['映画は七時___始まります。','O filme começa às 7h.'],
+ ['仕事は八時___始まります。','O trabalho começa às 8h.'],
+ ['パーティーは六時___始まります。','A festa começa às 6h.'],
+ ['学校は四月___始まります。','A escola começa em abril.'],
+ ['映画は九時半___始まります。','O filme começa às 9h30.'],
+ ['何時___始まりますか。','A partir de que horas começa?'],
+].forEach(([t,tr])=>add(Q('から/まで',t,tr,'から',['まで','に','で'],EXP_KARA)));
+[
+ ['図書館は八時___です。','A biblioteca funciona até as 8h.'],
+ ['店は九時___です。','A loja fica aberta até as 9h.'],
+ ['三時___勉強します。','Estudo até as 3h.'],
+ ['五時___仕事をします。','Trabalho até as 5h.'],
+ ['休みは日曜日___です。','A folga vai até domingo.'],
+ ['仕事は六時___です。','O trabalho vai até as 6h.'],
+].forEach(([t,tr])=>add(Q('から/まで',t,tr,'まで',['から','に','の'],EXP_MADE)));
+// trajetos: alterna a lacuna entre origem e destino
+[
+ ['家___学校まで歩きます。','Caminho de casa até a escola.','から'],
+ ['駅から会社___バスで行きます。','Vou da estação até a empresa de ônibus.','まで'],
+ ['ここ___あそこまで走ります。','Corro daqui até ali.','から'],
+ ['東京から京都___行きます。','Vou de Tóquio até Quioto.','まで'],
+ ['昼___夜まで働きます。','Trabalho do meio-dia até a noite.','から'],
+ ['月曜日から土曜日___働きます。','Trabalho de segunda até sábado.','まで'],
+ ['一時___三時まで昼休みです。','O almoço vai da 1h às 3h.','から'],
+ ['春から秋___忙しいです。','Fico ocupado da primavera até o outono.','まで'],
+ ['九時から十二時___勉強します。','Estudo das 9h ao meio-dia.','まで'],
+ ['家___駅まで走ります。','Corro de casa até a estação.','から'],
+ ['空港からホテル___タクシーで行きます。','Vou do aeroporto até o hotel de táxi.','まで'],
+ ['月曜日___水曜日まで休みです。','Estou de folga de segunda até quarta.','から'],
+ ['六月から八月___暑いです。','Faz calor de junho até agosto.','まで'],
+ ['ここから駅___どのぐらいですか。','Daqui até a estação, quanto tempo leva?','まで'],
+ ['学校___家まで自転車で帰ります。','Volto da escola para casa de bicicleta.','から'],
+ ['大阪から東京___新幹線は速いです。','De Osaka a Tóquio, o trem-bala é rápido.','まで'],
+].forEach(([t,tr,c])=>add(Q('から/まで',t,tr,c,c==='から'?['まで','に','を']:['から','に','を'],c==='から'?EXP_KARA:EXP_MADE)));
+[
+ ['田中さんは日本___来ました。','O Sr. Tanaka veio do Japão.'],
+ ['私はブラジル___来ました。','Eu vim do Brasil.'],
+ ['彼はアメリカ___来ました。','Ele veio dos Estados Unidos.'],
+ ['彼女は中国___来ました。','Ela veio da China.'],
+ ['会社___帰ります。','Volto da empresa (para casa).'],
+ ['旅行___帰りました。','Voltei da viagem.'],
+].forEach(([t,tr])=>add(Q('から/まで',t,tr,'から',['まで','に','を'],'から marca a origem: de onde a pessoa veio/voltou.')));
+add(Q('から/まで','どこ___行きますか。','Até onde você vai?','まで',['から','に','を'],EXP_MADE));
+add(Q('から/まで','冬休みは一月___です。','As férias de inverno vão até janeiro.','まで',['から','に','の'],EXP_MADE));
+
+/* ========================================================== か / や ==== */
+[
+ ['これは何です___。','O que é isto?','か',['ね','よ','の'],'か transforma a frase em pergunta.'],
+ ['机の上にペンや本___あります。','Há caneta, livro (entre outras coisas) sobre a mesa.','が',['か','や','の'],'あります pede が no sujeito; や já liga os itens da lista.'],
+ ['明日、学校へ行きます___。','Você vai à escola amanhã?','か',['や','の','ね'],'か transforma a afirmação em pergunta.'],
+ ['これはあなたのペンです___。','Esta é a sua caneta?','か',['や','よ','の'],'か marca a frase como pergunta.'],
+ ['かばんの中に本___ノートがあります。','Há livros e cadernos (entre outras coisas) na bolsa.','や',['と','か','の'],'や liga itens de uma lista não exaustiva.'],
+ ['冷蔵庫にりんご___バナナがあります。','Há maçã e banana (entre outras coisas) na geladeira.','や',['と','か','の'],'や indica uma lista não exaustiva.'],
+ ['今何時です___。','Que horas são?','か',['や','の','ね'],'か marca a frase como pergunta.'],
+ ['教室に机___椅子があります。','Há mesas e cadeiras (entre outras coisas) na sala.','や',['と','か','の'],'や liga exemplos de uma lista maior.'],
+ ['お名前は何です___。','Qual é o seu nome?','か',['や','ね','の'],'か marca a pergunta educada sobre o nome.'],
+ ['部屋にテレビ___ベッドがあります。','Há TV, cama (entre outras coisas) no quarto.','や',['と','か','の'],'や lista exemplos não exaustivos.'],
+ ['コーヒー___紅茶はいかがですか。','Aceita café ou chá preto?','か',['と','や','の'],'Entre substantivos, か significa "ou": café OU chá.'],
+ ['週末は掃除___洗濯をします。','No fim de semana faço limpeza, lavo roupa (entre outras coisas).','や',['と','か','の'],'や lista atividades de forma não exaustiva.'],
+].forEach(([t,tr,c,d,e])=>add(Q('か / や',t,tr,c,d,e)));
+
+const EXP_KA_Q = 'か no final transforma a frase em pergunta.';
+[
+ ['これは本です___。','Isto é um livro?'],['それは犬です___。','Isso é um cachorro?'],
+ ['あの人は先生です___。','Aquela pessoa é professora?'],['トイレはどこです___。','Onde fica o banheiro?'],
+ ['駅はどこです___。','Onde fica a estação?'],['元気です___。','Você está bem?'],
+ ['学生です___。','Você é estudante?'],['今日は暑いです___。','Hoje está quente?'],
+ ['山田さんは日本人です___。','O Sr. Yamada é japonês?'],['これはあなたのかばんです___。','Esta bolsa é sua?'],
+ ['あなたはすしを食べます___。','Você come sushi?'],['コーヒーを飲みます___。','Você toma café?'],
+ ['日本語がわかります___。','Você entende japonês?'],['明日来ます___。','Você vem amanhã?'],
+ ['映画を見ます___。','Você vai ver o filme?'],['音楽を聞きます___。','Você escuta música?'],
+ ['テニスをします___。','Você joga tênis?'],['ビールを飲みます___。','Você bebe cerveja?'],
+].forEach(([t,tr])=>add(Q('か / や',t,tr,'か',['や','ね','の'],EXP_KA_Q)));
+const EXP_YA = 'や liga itens de uma lista NÃO exaustiva ("…entre outras coisas"), diferente de と (lista fechada).';
+[
+ ['テーブルの上にりんご___みかんがあります。','Há maçãs e tangerinas (entre outras coisas) na mesa.'],
+ ['町に店___レストランがあります。','Na cidade há lojas, restaurantes (entre outros).'],
+ ['家にテレビ___ラジオがあります。','Em casa há TV, rádio (entre outras coisas).'],
+ ['駅の前に銀行___店があります。','Na frente da estação há banco, lojas (entre outros).'],
+ ['公園に木___花があります。','No parque há árvores, flores (entre outras coisas).'],
+ ['箱の中に服___靴があります。','Na caixa há roupas, sapatos (entre outras coisas).'],
+ ['図書館に本___雑誌があります。','Na biblioteca há livros, revistas (entre outros).'],
+ ['教室に学生___先生がいます。','Na sala há alunos, professores (entre outros).'],
+ ['庭に犬___鳥がいます。','No jardim há cachorros, pássaros (entre outros).'],
+ ['スーパーで野菜___果物を買います。','No mercado compro legumes, frutas (entre outras coisas).'],
+ ['朝はパン___卵を食べます。','De manhã como pão, ovos (entre outras coisas).'],
+ ['かばんに本___ペンを入れます。','Coloco na bolsa livros, canetas (entre outras coisas).'],
+].forEach(([t,tr])=>add(Q('か / や',t,tr,'や',['と','か','の'],EXP_YA)));
+const EXP_KA_OR = 'Entre substantivos, か significa "ou" — uma alternativa entre os dois.';
+[
+ ['お茶___コーヒーを飲みます。','Vou beber chá ou café.'],
+ ['バス___電車で行きます。','Vou de ônibus ou de trem.'],
+ ['土曜日___日曜日に来てください。','Venha no sábado ou no domingo.'],
+ ['肉___魚を食べます。','Vou comer carne ou peixe.'],
+ ['犬___猫が好きですか。','Você gosta de cachorro ou de gato?'],
+ ['今日___明日行きます。','Vou hoje ou amanhã.'],
+].forEach(([t,tr])=>add(Q('か / や',t,tr,'か',['と','や','の'],EXP_KA_OR)));
+
+
+/* ====== complementos para nivelar em 50 ====== */
+[
+ ['駅___友達を待ちます。','Espero meu amigo na estação.',EXP_DE_LOC],
+ ['店___パンを買います。','Compro pão na loja.',EXP_DE_LOC],
+ ['川___泳ぎます。','Nado no rio.',EXP_DE_LOC],
+ ['消しゴム___消します。','Apago com a borracha.',EXP_DE_INST],
+].forEach(([t,tr,e])=>add(Q('で',t,tr,'で',['に','を','が'],e)));
+[
+ ['私は紅茶が好きです。ジュース___好きです。','Gosto de chá preto. De suco também.',EXP_MO_SUKI],
+ ['山田さんも銀行員です。佐藤さん___銀行員です。','O Yamada é bancário. O Sato também é.',EXP_MO],
+ ['土曜日も暇です。日曜日___暇です。','Sábado estou livre. Domingo também.',EXP_MO],
+ ['肉をください。魚___ください。','Carne, por favor. Peixe também.','も indica que o novo item também está sendo pedido.'],
+].forEach(([t,tr,e])=>add(Q('も',t,tr,'も',['は','が','を'],e)));
+[
+ ['姉___友達が来ます。','A amiga da minha irmã vem.',EXP_NO_POSSE],
+ ['車___かぎはどこですか。','Onde está a chave do carro?',EXP_NO_NOUN],
+].forEach(([t,tr,e])=>add(Q('の',t,tr,'の',['は','が','を'],e)));
+add(Q('から/まで','学校は八時半___始まります。','A escola começa às 8h30.','から',['まで','に','で'],EXP_KARA));
+add(Q('から/まで','プールは五時___です。','A piscina fica aberta até as 5h.','まで',['から','に','の'],EXP_MADE));
+add(Q('か / や','あなたは先生です___。','Você é professor?','か',['や','ね','の'],EXP_KA_Q));
+add(Q('か / や','朝ご飯にパン___果物を食べます。','No café da manhã como pão, frutas (entre outras coisas).','や',['と','か','の'],EXP_YA));
+
+// ===== Furigana =====
+// rubyfy: caminha pela string e aplica o match mais longo do dicionário em cada posição.
+// Chaves compostas resolvem leituras múltiplas (日本 vs 日曜日, 書きます vs 図書館, 話します vs 電話...).
+function rb(k,r){ return `<ruby>${k}<rt>${r}</rt></ruby>`; }
+
+const RUBY_DICT = {
+  // --- compostos com kana (casos especiais) ---
+  '何です': rb('何','なん')+'です',
+  '引き出し': rb('引','ひ')+'き'+rb('出','だ')+'し',
+  // --- dias da semana / datas (日・月 com leituras próprias) ---
+  '日曜日': rb('日曜日','にちようび'), '月曜日': rb('月曜日','げつようび'),
+  '火曜日': rb('火曜日','かようび'), '水曜日': rb('水曜日','すいようび'),
+  '木曜日': rb('木曜日','もくようび'), '金曜日': rb('金曜日','きんようび'),
+  '土曜日': rb('土曜日','どようび'),
+  '今日': rb('今日','きょう'), '明日': rb('明日','あした'), '昨日': rb('昨日','きのう'),
+  // --- palavras compostas (leitura do kanji difere da isolada) ---
+  '一人': rb('一人','ひとり'), '二人': rb('二人','ふたり'),
+  '十分': rb('十分','じゅっぷん'),
+  '時計': rb('時計','とけい'),
+  '日本人': rb('日本','にほん')+rb('人','じん'), 'アメリカ人': 'アメリカ'+rb('人','じん'),
+  '日本': rb('日本','にほん'),
+  '大学': rb('大学','だいがく'), '大阪': rb('大阪','おおさか'),
+  '学校': rb('学校','がっこう'),
+  '手紙': rb('手紙','てがみ'),
+  '上手': rb('上手','じょうず'),
+  '中国': rb('中国','ちゅうごく'),
+  '飛行機': rb('飛行機','ひこうき'), '旅行': rb('旅行','りょこう'),
+  '銀行': rb('銀行','ぎんこう'), '会社': rb('会社','かいしゃ'),
+  '言葉': rb('言葉','ことば'),
+  '新聞': rb('新聞','しんぶん'), '新幹線': rb('新幹線','しんかんせん'),
+  '空港': rb('空港','くうこう'), '水泳': rb('水泳','すいえい'),
+  '何時': rb('何時','なんじ'),
+  '電話': rb('電話','でんわ'), '電車': rb('電車','でんしゃ'), '自転車': rb('自転車','じてんしゃ'),
+  '果物': rb('果物','くだもの'),
+  '喫茶店': rb('喫茶店','きっさてん'),
+  '郵便局': rb('郵便局','ゆうびんきょく'), '病院': rb('病院','びょういん'),
+  '図書館': rb('図書館','としょかん'), '辞書': rb('辞書','じしょ'),
+  '地下鉄': rb('地下鉄','ちかてつ'),
+  '台所': rb('台所','だいどころ'), '教室': rb('教室','きょうしつ'),
+  '部屋': rb('部屋','へや'), '冷蔵庫': rb('冷蔵庫','れいぞうこ'),
+  '出口': rb('出口','でぐち'),
+  '相撲': rb('相撲','すもう'), '公園': rb('公園','こうえん'), '菓子': rb('菓子','かし'),
+  '音楽': rb('音楽','おんがく'), '映画': rb('映画','えいが'), '写真': rb('写真','しゃしん'),
+  '漫画': rb('漫画','まんが'), '雑誌': rb('雑誌','ざっし'), '宿題': rb('宿題','しゅくだい'),
+  '勉強': rb('勉強','べんきょう'), '質問': rb('質問','しつもん'), '問題': rb('問題','もんだい'),
+  '料理': rb('料理','りょうり'), '掃除': rb('掃除','そうじ'), '洗濯': rb('洗濯','せんたく'),
+  '散歩': rb('散歩','さんぽ'),
+  '便利': rb('便利','べんり'), '有名': rb('有名','ゆうめい'), '簡単': rb('簡単','かんたん'),
+  '面白': rb('面白','おもしろ'),
+  '東京': rb('東京','とうきょう'), '京都': rb('京都','きょうと'),
+  '家族': rb('家族','かぞく'), '彼女': rb('彼女','かのじょ'),
+  '子供': rb('子供','こども'), '友達': rb('友達','ともだち'),
+  '田中': rb('田中','たなか'), '山田': rb('山田','やまだ'), '佐藤': rb('佐藤','さとう'),
+  '砂糖': rb('砂糖','さとう'), '牛乳': rb('牛乳','ぎゅうにゅう'), '鉛筆': rb('鉛筆','えんぴつ'),
+  '椅子': rb('椅子','いす'), '週末': rb('週末','しゅうまつ'), '授業': rb('授業','じゅぎょう'),
+  '仕事': rb('仕事','しごと'), '野球': rb('野球','やきゅう'), '野菜': rb('野菜','やさい'),
+  '英語': rb('英語','えいご'), '日本語': rb('日本','にほん')+rb('語','ご'),
+  '元気': rb('元気','げんき'), '天気': rb('天気','てんき'), '電気': rb('電気','でんき'),
+  '毎朝': rb('毎朝','まいあさ'), '名前': rb('名前','なまえ'),
+  '紅茶': rb('紅茶','こうちゃ'),
+  // --- números / horas ---
+  '一': rb('一','いち'), '二': rb('二','に'), '三': rb('三','さん'), '四': rb('四','し'),
+  '五': rb('五','ご'), '六': rb('六','ろく'), '七': rb('七','しち'), '八': rb('八','はち'),
+  '九': rb('九','く'), '十': rb('十','じゅう'), '半': rb('半','はん'),
+  '時間': rb('時間','じかん'), '時': rb('時','じ'), '月': rb('月','がつ'),
+  // --- pessoas ---
+  '私': rb('私','わたし'), '父': rb('父','ちち'), '母': rb('母','はは'),
+  '兄': rb('兄','あに'), '姉': rb('姉','あね'), '妹': rb('妹','いもうと'), '弟': rb('弟','おとうと'),
+  '彼': rb('彼','かれ'), '男': rb('男','おとこ'), '女': rb('女','おんな'), '人': rb('人','ひと'),
+  '先生': rb('先生','せんせい'), '学生': rb('学生','がくせい'), '医者': rb('医者','いしゃ'),
+  '会社員': rb('会社','かいしゃ')+rb('員','いん'), '銀行員': rb('銀行','ぎんこう')+rb('員','いん'),
+  '誰': rb('誰','だれ'), '何': rb('何','なに'),
+  // --- lugares / coisas ---
+  '店': rb('店','みせ'), '町': rb('町','まち'), '駅': rb('駅','えき'), '家': rb('家','いえ'),
+  '庭': rb('庭','にわ'), '壁': rb('壁','かべ'), '窓': rb('窓','まど'), '机': rb('机','つくえ'),
+  '本': rb('本','ほん'), '傘': rb('傘','かさ'), '靴': rb('靴','くつ'), '服': rb('服','ふく'),
+  '卵': rb('卵','たまご'), '肉': rb('肉','にく'), '魚': rb('魚','さかな'),
+  '犬': rb('犬','いぬ'), '猫': rb('猫','ねこ'), '鳥': rb('鳥','とり'),
+  '木': rb('木','き'), '花': rb('花','はな'), '星': rb('星','ほし'),
+  '山': rb('山','やま'), '川': rb('川','かわ'), '海': rb('海','うみ'), '空': rb('空','そら'),
+  '道': rb('道','みち'), '橋': rb('橋','はし'), '箸': rb('箸','はし'), '箱': rb('箱','はこ'),
+  '紙': rb('紙','かみ'), '絵': rb('絵','え'), '歌': rb('歌','うた'), '車': rb('車','くるま'),
+  '水': rb('水','みず'), '氷': rb('氷','こおり'), '塩': rb('塩','しお'), '茶': rb('茶','ちゃ'),
+  '飯': rb('飯','はん'), '国': rb('国','くに'), '金': rb('金','かね'),
+  '頭': rb('頭','あたま'), '顔': rb('顔','かお'), '手': rb('手','て'), '背': rb('背','せ'),
+  '天': rb('天','てん'), '雨': rb('雨','あめ'), '雪': rb('雪','ゆき'), '風': rb('風','かぜ'),
+  '物': rb('物','もの'), '名': rb('名','な'), '員': rb('員','いん'), '語': rb('語','ご'),
+  // --- tempo / estações ---
+  '春': rb('春','はる'), '夏': rb('夏','なつ'), '秋': rb('秋','あき'), '冬': rb('冬','ふゆ'),
+  '朝': rb('朝','あさ'), '昼': rb('昼','ひる'), '晩': rb('晩','ばん'), '夜': rb('夜','よる'),
+  '今': rb('今','いま'), '前': rb('前','まえ'), '上': rb('上','うえ'), '下': rb('下','した'),
+  '中': rb('中','なか'), '休': rb('休','やす'),
+  // --- adjetivos ---
+  '大': rb('大','おお'), '小': rb('小','ちい'), '長': rb('長','なが'), '高': rb('高','たか'),
+  '新': rb('新','あたら'), '古': rb('古','ふる'), '強': rb('強','つよ'), '速': rb('速','はや'),
+  '遠': rb('遠','とお'), '近': rb('近','ちか'), '難': rb('難','むずか'), '忙': rb('忙','いそが'),
+  '暇': rb('暇','ひま'), '静': rb('静','しず'), '優': rb('優','やさ'), '寒': rb('寒','さむ'),
+  '暑': rb('暑','あつ'), '熱': rb('熱','あつ'), '暖': rb('暖','あたた'), '痛': rb('痛','いた'),
+  '怖': rb('怖','こわ'), '好': rb('好','す'), '欲': rb('欲','ほ'), '晴': rb('晴','は'),
+  // --- radicais de verbos ---
+  '食': rb('食','た'), '飲': rb('飲','の'), '読': rb('読','よ'), '見': rb('見','み'),
+  '聞': rb('聞','き'), '書': rb('書','か'), '買': rb('買','か'), '洗': rb('洗','あら'),
+  '開': rb('開','あ'), '閉': rb('閉','し'), '消': rb('消','け'), '撮': rb('撮','と'),
+  '渡': rb('渡','わた'), '歩': rb('歩','ある'), '走': rb('走','はし'), '泳': rb('泳','およ'),
+  '飛': rb('飛','と'), '待': rb('待','ま'), '会': rb('会','あ'), '乗': rb('乗','の'),
+  '住': rb('住','す'), '働': rb('働','はたら'), '遊': rb('遊','あそ'), '言': rb('言','い'),
+  '答': rb('答','こた'), '始': rb('始','はじ'), '終': rb('終','お'), '着': rb('着','つ'),
+  '帰': rb('帰','かえ'), '来': rb('来','き'), '行': rb('行','い'), '起': rb('起','お'),
+  '寝': rb('寝','ね'), '切': rb('切','き'), '使': rb('使','つか'), '入': rb('入','い'),
+  '出': rb('出','で'), '弾': rb('弾','ひ'), '送': rb('送','おく'), '浴': rb('浴','あ'),
+  '降': rb('降','ふ'), '話': rb('話','はな'), '引': rb('引','ひ')
+};
+
+const RUBY_KEYS = Object.keys(RUBY_DICT).sort((a,b)=>b.length-a.length);
+
+function rubyfy(text){
+  let out = '', i = 0;
+  while(i < text.length){
+    let matched = false;
+    for(const k of RUBY_KEYS){
+      if(text.startsWith(k, i)){
+        out += RUBY_DICT[k];
+        i += k.length;
+        matched = true;
+        break;
+      }
+    }
+    if(!matched){ out += text[i]; i++; }
+  }
+  return out;
+}
+
+
+// ===== Persistência: usa window.storage (Claude.ai) ou localStorage (GitHub Pages / standalone) =====
+if(typeof window.storage === 'undefined'){
+  window.storage = {
+    async get(key){ const v = localStorage.getItem(key); if(v === null) throw new Error('key not found'); return {key, value:v, shared:false}; },
+    async set(key, value){ localStorage.setItem(key, value); return {key, value, shared:false}; },
+    async delete(key){ localStorage.removeItem(key); return {key, deleted:true, shared:false}; },
+    async list(prefix){ const keys = Object.keys(localStorage).filter(k=>!prefix || k.startsWith(prefix)); return {keys, shared:false}; }
+  };
+}
+
+const STORAGE_KEY = 'n5_particulas_quiz_history_v2';
+const POINTS_FULL = 100;
+const POINTS_HINT = 50;
+const TIMER_BASE = 15;
+const TIMER_BONUS = 5;
+const TIMER_MAX = 30;
+const STREAK_STEP = 10;
+const POINTS_GRACE = 15;   // acerto na prorrogação
+const GRACE_TIME = 15;     // +15s após o 1º estouro de tempo
+const HINT_TIME = 20;      // timer ao ativar a tradução voluntariamente
+const STREAK_CAP = 50;
+const ROUND_SIZES = [
+  {n:20,  l:'rodada rápida'},
+  {n:50,  l:'padrão'},
+  {n:100, l:'intensiva'},
+  {n:null,l:'maratona (todas)'}
+];
+
+const CHEATSHEET = [
+  {g:'は', d:'Marca o <b>tópico</b> da frase (do que se está falando). Ex: 私は学生です。'},
+  {g:'が', d:'Marca o <b>sujeito gramatical</b>, existência (ある/いる), ou o objeto de 好き・欲しい・わかる・上手. Ex: 猫がいます。'},
+  {g:'を', d:'Marca o <b>objeto direto</b> do verbo, ou o espaço percorrido / lugar de saída com verbos de movimento. Ex: パンを食べます。'},
+  {g:'に', d:'Indica <b>tempo</b>, <b>destino</b>, <b>local de existência</b>, <b>alvo</b> da ação, embarcar (乗る) e morar (住む). Ex: 七時に起きます。'},
+  {g:'で', d:'Indica o <b>local onde a ação acontece</b>, <b>meio/instrumento</b>, <b>modo</b> ou <b>duração</b>. Ex: 図書館で勉強します。'},
+  {g:'と', d:'Significa "<b>com</b>" (companhia), "<b>e</b>" (lista fechada) ou marca <b>citação</b>. Ex: 友達と映画を見ます。'},
+  {g:'も', d:'Significa "<b>também</b>"; em pares (AもBも) significa "tanto A quanto B". Ex: 私も学生です。'},
+  {g:'の', d:'Indica <b>posse</b>, liga substantivos, marca posição (机の上) ou <b>nominaliza</b> um verbo. Ex: 私の本。'},
+  {g:'から/まで', d:'"<b>Desde</b>" (から) e "<b>até</b>" (まで) — tempo ou lugar; から também marca origem. Ex: 九時から五時まで。'},
+  {g:'か / や', d:'か marca <b>pergunta</b> ou "<b>ou</b>" (AかB); や liga itens de uma <b>lista não exaustiva</b>. Ex: 何ですか。ペンや本があります。'}
+];
+
+let quizList = [];
+let current = 0;
+let answers = [];
+let answered = false;
+let hintUsed = false;
+let cheatOpen = false;
+let resetConfirming = false;
+let selectedSize = 50;
+
+let timerDuration = TIMER_BASE;
+let timeLeft = TIMER_BASE;
+let graceUsed = false;
+let graceDuration = null;
+let timerInterval = null;
+let streak = 0;
+let bestStreak = 0;
+
+const quizArea = document.getElementById('quizArea');
+
+// ===== Sons (WebAudio — sem assets externos) =====
+let audioCtx = null;
+function tone(freq, start, dur, type, vol){
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, start);
+  g.gain.exponentialRampToValueAtTime(vol, start + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  o.connect(g).connect(audioCtx.destination);
+  o.start(start); o.stop(start + dur + 0.05);
+}
+function playSound(kind){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime;
+    if(kind === 'ok'){ tone(659.25, t, 0.12, 'sine', 0.16); tone(880, t + 0.09, 0.16, 'sine', 0.16); }
+    else if(kind === 'bad'){ tone(196, t, 0.20, 'square', 0.09); tone(147, t + 0.09, 0.24, 'square', 0.08); }
+    else { tone(440, t, 0.10, 'triangle', 0.12); tone(440, t + 0.14, 0.10, 'triangle', 0.12); } // warn
+  }catch(e){}
+}
+
+// ===== Revela tradução + furigana na frase =====
+function revealTranslation(q){
+  const trText = document.getElementById('trText');
+  const qText = document.getElementById('qText');
+  const btn = document.getElementById('hintBtn');
+  if(trText) trText.style.display = 'inline';
+  if(qText) qText.innerHTML = rubyfy(q.text).replace('___', '<span class="blank">＿＿</span>');
+  if(btn){ btn.classList.add('active'); btn.textContent = '🔤 Tradução revelada'; btn.disabled = true; }
+}
+document.getElementById('subTitle').textContent =
+  `${BANK.length} questões de partículas — contra o relógio, com combos e pontuação`;
+
+function spawnPetals(){
+  for(let i=0;i<10;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    p.style.left = Math.random()*100+'vw';
+    p.style.animationDuration = (8+Math.random()*7)+'s';
+    p.style.animationDelay = (Math.random()*6)+'s';
+    p.style.opacity = 0.3+Math.random()*0.35;
+    document.body.appendChild(p);
+  }
+}
+spawnPetals();
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function categoryCounts(){
+  const c = {};
+  BANK.forEach(q=>{ c[q.cat] = (c[q.cat]||0)+1; });
+  return c;
+}
+
+// Amostragem estratificada: embaralha cada categoria e intercala (round-robin),
+// garantindo cobertura equilibrada em qualquer tamanho de rodada.
+function buildRound(size){
+  const byCat = {};
+  BANK.forEach(q=>{ (byCat[q.cat] = byCat[q.cat] || []).push(q); });
+  const pools = Object.values(byCat).map(shuffle);
+  const interleaved = [];
+  let added = true;
+  while(added){
+    added = false;
+    for(const pool of pools){
+      if(pool.length){ interleaved.push(pool.shift()); added = true; }
+    }
+  }
+  const chosen = size ? interleaved.slice(0, size) : interleaved;
+  // embaralha a ordem final e as opções de cada questão
+  return shuffle(chosen).map(q=>{
+    const opts = shuffle([q.correctP, ...q.distractors]);
+    return { cat:q.cat, text:q.text, tr:q.tr, exp:q.exp, opts, correct: opts.indexOf(q.correctP) };
+  });
+}
+
+async function loadHistory(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, false);
+    return (res && res.value) ? JSON.parse(res.value) : [];
+  }catch(e){ return []; }
+}
+
+function sparklineSVG(values){
+  if(values.length < 2) return '';
+  const w=100, h=28, pad=3;
+  const pts = values.map((v,i)=>{
+    const x = pad + (i/(values.length-1))*(w-2*pad);
+    const y = h - pad - (v/100)*(h-2*pad);
+    return [x.toFixed(1), y.toFixed(1)];
+  });
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--sumi-red)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    ${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.7" fill="var(--sumi-red)"/>`).join('')}
+  </svg>`;
+}
+
+async function renderStart(){
+  clearInterval(timerInterval);
+  document.body.classList.remove('in-quiz');
+  const history = await loadHistory();
+
+  // ---- dashboard de desempenho ----
+  let dashHtml = '';
+  if(history.length){
+    const rounds = history.length;
+    const totQ = history.reduce((s,h)=>s+h.total,0);
+    const totC = history.reduce((s,h)=>s+h.score,0);
+    const avgPct = totQ ? Math.round((totC/totQ)*100) : 0;
+    const totPts = history.reduce((s,h)=>s+(h.totalPoints||0),0);
+    const bestCombo = Math.max(...history.map(h=>h.bestStreak||0), 0);
+    const agg = aggregateCategoryStats(history);
+    const catRows = Object.keys(agg).map(cat=>{
+      const st = agg[cat];
+      return {cat, pct: Math.round((st.correct/st.total)*100), correct: st.correct, total: st.total};
+    }).sort((a,b)=>a.pct-b.pct);
+
+    let mastery = '';
+    catRows.forEach(r=>{
+      const lvl = levelFor(r.pct);
+      mastery += `<div class="mastery-row">
+        <div class="m-glyph">${r.cat}</div>
+        <div class="m-name">${r.correct}/${r.total}</div>
+        <div class="m-bar-bg"><div class="m-bar-fill" style="width:${r.pct}%; background:${lvl.color}"></div></div>
+        <div class="m-pct">${r.pct}%</div>
+        <div class="m-level ${lvl.cls}">${lvl.label}</div>
+      </div>`;
+    });
+
+    const spark = sparklineSVG(history.slice(-20).map(h=>h.pct));
+    let recent = '';
+    history.slice().reverse().slice(0,3).forEach(h=>{
+      const d = new Date(h.date);
+      const ds = d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+      recent += `<div class="history-row"><span>${ds} · ${h.total}q</span><div class="bar-bg"><div class="bar-fill" style="width:${h.pct}%"></div></div><span class="pct">${h.pct}% · ${h.totalPoints} pts</span></div>`;
+    });
+    const weakest = catRows.filter(r=>r.pct<80).slice(0,3);
+
+    dashHtml = `<div class="dash">
+      <div class="section-title" style="margin-top:0;">📊 Seu desempenho (${rounds} rodada${rounds>1?'s':''})</div>
+      <div class="dash-stats">
+        <div class="d-stat"><div class="num">${avgPct}%</div><div class="lbl">acerto médio</div></div>
+        <div class="d-stat"><div class="num">${totPts}</div><div class="lbl">pontos totais</div></div>
+        <div class="d-stat"><div class="num">🔥 ${bestCombo}</div><div class="lbl">recorde combo</div></div>
+        <div class="d-stat"><div class="num">${totQ}</div><div class="lbl">questões</div></div>
+      </div>
+      ${history.length>1 ? `<div class="spark-wrap"><div class="spark-lbl">evolução do % de acerto por rodada</div>${spark}</div>` : ''}
+      <div class="dash-sub">Domínio por partícula (fraco → forte)</div>
+      ${mastery}
+      ${weakest.length ? `<div class="weak-callout" style="margin:14px 0 4px;"><b>Foco recomendado:</b> ${weakest.map(w=>w.cat).join(' · ')}</div>` : ''}
+      <div class="dash-sub" style="margin-top:14px;">Últimas rodadas</div>
+      ${recent}
+      <div class="dash-divider"></div>
+    </div>`;
+  } else {
+    dashHtml = `<div class="dash">
+      <div class="empty-note" style="margin-bottom:16px;">Nenhuma rodada registrada ainda — jogue a primeira e seu desempenho por partícula aparecerá aqui.</div>
+      <div class="dash-divider"></div>
+    </div>`;
+  }
+
+  // chips de categoria só quando não há histórico (o painel de domínio já cobre)
+  let chips = '';
+  if(!history.length){
+    const counts = categoryCounts();
+    chips = '<div class="particle-grid">';
+    Object.keys(counts).forEach(cat=>{
+      chips += `<div class="p-chip"><div class="glyph">${cat}</div><div class="cnt">${counts[cat]}問</div></div>`;
+    });
+    chips += '</div>';
+  }
+
+  let cheatHtml = '';
+  CHEATSHEET.forEach(c=>{
+    cheatHtml += `<div class="cs-row"><div class="cs-glyph">${c.g}</div><div class="cs-text">${c.d}</div></div>`;
+  });
+
+  let sizeBtns = '';
+  ROUND_SIZES.forEach(sz=>{
+    const n = sz.n === null ? BANK.length : sz.n;
+    const sel = (sz.n === selectedSize) || (sz.n === null && selectedSize === null);
+    sizeBtns += `<div class="size-btn ${sel?'sel':''}" data-n="${sz.n === null ? 'all' : sz.n}" role="button" tabindex="0">
+      <span class="n">${n}</span><span class="l">${sz.l}</span></div>`;
+  });
+
+  quizArea.innerHTML = `<div class="card start-card">
+    <div class="q-meta">助詞テスト・N5レベル</div>
+    ${dashHtml}
+    <p>Banco de <b>${BANK.length} questões</b> (50+ por partícula). Escolha o tamanho da rodada — seleção balanceada entre categorias, ordem e alternativas embaralhadas.</p>
+    <div class="round-size" id="roundSize">${sizeBtns}</div>
+    <div class="rules-grid">
+      <div class="rule-chip">⏱️ <b>${TIMER_BASE}s</b> por questão. Cada acerto adiciona <b>+${TIMER_BONUS}s</b> ao timer das próximas (máx ${TIMER_MAX}s). Errou ou estourou? Volta para ${TIMER_BASE}s.</div>
+      <div class="rule-chip">🔤 Ativar a tradução ajusta o timer para <b>${HINT_TIME}s</b> e revela o furigana — é sua "segunda chance" antecipada. Acerto com tradução: <b>${POINTS_HINT} pts</b> (sem ela: <b>${POINTS_FULL}</b>).</div>
+      <div class="rule-chip">⏳ Estourou o tempo sem usar a tradução? Prorrogação automática de <b>+${GRACE_TIME}s</b> com tradução revelada — acerto vale <b>${POINTS_GRACE} pts</b>. Estourou de novo (ou já tinha usado a tradução): 0 pts.</div>
+      <div class="rule-chip">🔥 <b>Combo:</b> acertos em sequência dão <b>+${STREAK_STEP} pts</b> por nível (2ª seguida +10, 3ª +20…), até <b>+${STREAK_CAP}</b>. Errar zera. Ao responder, tradução e furigana são sempre revelados.</div>
+    </div>
+    ${chips}
+    <button class="start-btn" id="startBtn">始めましょう — Começar</button>
+    <button class="cheat-toggle" id="cheatBtn">${cheatOpen ? 'Fechar cola de partículas' : '📖 Ver cola de partículas antes de começar'}</button>
+    <div class="cheatsheet ${cheatOpen?'show':''}" id="cheatBox">${cheatHtml}</div>
+    <button class="reset-toggle" id="resetBtn">🗑️ Resetar métricas e histórico</button>
+  </div>`;
+
+  document.querySelectorAll('.size-btn').forEach(b=>{
+    const pick = ()=>{
+      selectedSize = b.dataset.n === 'all' ? null : parseInt(b.dataset.n);
+      document.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel');
+    };
+    b.addEventListener('click', pick);
+    b.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } });
+  });
+
+  document.getElementById('startBtn').addEventListener('click', ()=>{
+    quizList = buildRound(selectedSize);
+    current = 0; answers = []; streak = 0; bestStreak = 0; timerDuration = TIMER_BASE;
+    renderQuestion();
+  });
+  document.getElementById('cheatBtn').addEventListener('click', ()=>{
+    cheatOpen = !cheatOpen;
+    renderStart();
+  });
+  document.getElementById('resetBtn').addEventListener('click', async (e)=>{
+    if(!resetConfirming){
+      resetConfirming = true;
+      e.target.classList.add('confirming');
+      e.target.textContent = '⚠️ Clique de novo para confirmar o reset';
+      setTimeout(()=>{
+        if(resetConfirming){
+          resetConfirming = false;
+          const btn = document.getElementById('resetBtn');
+          if(btn){ btn.classList.remove('confirming'); btn.textContent = '🗑️ Resetar métricas e histórico'; }
+        }
+      }, 4000);
+    } else {
+      try{ await window.storage.delete(STORAGE_KEY, false); }catch(err){}
+      resetConfirming = false;
+      e.target.textContent = '✅ Métricas resetadas!';
+      setTimeout(()=>renderStart(), 900);
+    }
+  });
+}
+
+function renderProgress(){
+  const pct = Math.round((current/quizList.length)*100);
+  return `<div class="progress-label">問題 ${current+1} / ${quizList.length}</div>
+    <div class="run-bar-bg"><div class="run-bar-fill" style="width:${pct}%"></div></div>`;
+}
+
+function currentScore(){
+  return answers.reduce((s,a)=>s+a.points,0);
+}
+
+function renderQuestion(){
+  answered = false;
+  hintUsed = false;
+  graceUsed = false;
+  graceDuration = null;
+  document.body.classList.add('in-quiz');
+  const q = quizList[current];
+  const sentenceHtml = q.text.replace('___', '<span class="blank">＿＿</span>');
+
+  let body = `
+    <div class="hud">
+      <div class="hud-pill">🏆 ${currentScore()} <span class="lbl">pts</span></div>
+      <div class="hud-pill timer-pill" id="timerPill">⏱️ <span id="timerNum">${timerDuration}</span>s</div>
+      <div class="hud-pill ${streak>=2?'streak-on':''}" id="streakPill">🔥 ${streak} <span class="lbl">combo</span></div>
+      <div class="hud-pill giveup" id="giveUpBtn" role="button" tabindex="0">🏳️ <span class="lbl">desistir</span></div>
+    </div>
+    <div class="card">
+    <div class="q-meta">問${current+1}</div>
+    <div class="timer-bar-bg"><div class="timer-bar-fill" id="timerBar" style="width:100%"></div></div>
+    <div class="q-text" id="qText">${sentenceHtml}</div>
+    <div class="hint-row">
+      <button class="hint-btn" id="hintBtn">🔤 Ativar tradução (timer → ${HINT_TIME}s · acerto vale ${POINTS_HINT} pts)</button>
+      <span class="q-translation" id="trText" style="display:none;">${q.tr}</span>
+    </div>
+    <div class="grace-note" id="graceNote"></div>
+    <div class="options">`;
+  q.opts.forEach((opt,i)=>{
+    body += `<button class="opt" data-i="${i}">${opt}</button>`;
+  });
+  body += `</div>
+    <div class="feedback" id="feedback"></div>
+    <div class="nav-row"><button class="next-btn" id="nextBtn">${current === quizList.length-1 ? '結果を見る →' : '次へ →'}</button></div>
+  </div>`;
+
+  quizArea.innerHTML = renderProgress() + body;
+
+  document.getElementById('hintBtn').addEventListener('click', activateHint);
+  const gu = document.getElementById('giveUpBtn');
+  const guAct = ()=>{
+    if(gu.dataset.c){ clearInterval(timerInterval); renderStart(); return; }
+    gu.dataset.c = '1';
+    gu.classList.add('confirm');
+    gu.innerHTML = '🏳️ confirmar? (rodada será descartada)';
+    setTimeout(()=>{
+      const el = document.getElementById('giveUpBtn');
+      if(el && el.dataset.c){
+        delete el.dataset.c;
+        el.classList.remove('confirm');
+        el.innerHTML = '🏳️ <span class="lbl">desistir</span>';
+      }
+    }, 3000);
+  };
+  gu.addEventListener('click', guAct);
+  gu.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); guAct(); } });
+  document.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click', ()=> handleAnswer(btn, q));
+  });
+
+  startTimer(q);
+}
+
+function startTimer(q){
+  clearInterval(timerInterval);
+  timeLeft = timerDuration;
+  updateTimerUI();
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    updateTimerUI();
+    if(timeLeft <= 0){
+      clearInterval(timerInterval);
+      handleTimeout(q);
+    }
+  }, 1000);
+}
+
+function updateTimerUI(){
+  const num = document.getElementById('timerNum');
+  const bar = document.getElementById('timerBar');
+  const pill = document.getElementById('timerPill');
+  if(!num || !bar) return;
+  const dur = graceDuration || timerDuration;
+  num.textContent = Math.max(timeLeft,0);
+  bar.style.width = Math.max((timeLeft/dur)*100,0)+'%';
+  if(pill){
+    if(timeLeft <= 5) pill.classList.add('timer-low');
+    else pill.classList.remove('timer-low');
+  }
+}
+
+function activateHint(){
+  if(answered || hintUsed || graceUsed) return;
+  const q = quizList[current];
+  hintUsed = true; // consome a "segunda chance": estourar o tempo depois disso = falha direta
+  revealTranslation(q);
+  playSound('warn');
+  const gn = document.getElementById('graceNote');
+  if(gn){
+    gn.classList.add('show');
+    gn.innerHTML = `🔤 Tradução e furigana revelados — timer ajustado para <b>${HINT_TIME}s</b>. Acerto vale <b>${POINTS_HINT} pts</b> (segunda chance usada).`;
+  }
+  const bar = document.getElementById('timerBar');
+  if(bar) bar.classList.add('grace');
+  graceDuration = HINT_TIME;
+  timeLeft = HINT_TIME;
+  updateTimerUI();
+  clearInterval(timerInterval);
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    updateTimerUI();
+    if(timeLeft <= 0){
+      clearInterval(timerInterval);
+      handleTimeout(q);
+    }
+  }, 1000);
+}
+
+function streakBonusFor(s){
+  const b = Math.min((s-1)*STREAK_STEP, STREAK_CAP);
+  return b > 0 ? b : 0;
+}
+
+function handleTimeout(q){
+  if(answered) return;
+
+  // 1º estouro SEM ter usado a tradução: prorrogação de +15s (acerto valerá 15 pts)
+  // (se a tradução foi ativada voluntariamente, a segunda chance já foi consumida)
+  if(!graceUsed && !hintUsed){
+    graceUsed = true;
+    hintUsed = true;
+    revealTranslation(q);
+    playSound('warn');
+    const gn = document.getElementById('graceNote');
+    if(gn){
+      gn.classList.add('show');
+      gn.innerHTML = `⏱️ <b>時間切れ！</b> Prorrogação de <b>+${GRACE_TIME}s</b> — tradução e furigana revelados. Acerto agora vale <b>${POINTS_GRACE} pts</b>.`;
+    }
+    const bar = document.getElementById('timerBar');
+    if(bar) bar.classList.add('grace');
+    graceDuration = GRACE_TIME;
+    timeLeft = GRACE_TIME;
+    updateTimerUI();
+    clearInterval(timerInterval);
+    timerInterval = setInterval(()=>{
+      timeLeft--;
+      updateTimerUI();
+      if(timeLeft <= 0){
+        clearInterval(timerInterval);
+        handleTimeout(q);
+      }
+    }, 1000);
+    return;
+  }
+
+  // 2º estouro: falha definitiva
+  answered = true;
+  playSound('bad');
+  document.querySelectorAll('.opt').forEach((b,idx)=>{
+    b.disabled = true;
+    if(idx === q.correct) b.classList.add('correct');
+  });
+
+  streak = 0;
+  timerDuration = TIMER_BASE;
+  answers.push({correct:false, cat:q.cat, points:0, usedHint:hintUsed, base:0, streakBonus:0, timedOut:true});
+
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback show bad';
+  fb.innerHTML = `<strong>時間切れ！ Tempo esgotado (segunda chance já usada).</strong> <span class="pts">+0 pontos</span> · combo zerado · timer de volta a ${TIMER_BASE}s<br>${q.exp}`;
+  document.getElementById('nextBtn').classList.add('show');
+}
+
+function handleAnswer(btn, q){
+  if(answered) return;
+  answered = true;
+  clearInterval(timerInterval);
+
+  const i = parseInt(btn.dataset.i);
+  const isCorrect = i === q.correct;
+  document.querySelectorAll('.opt').forEach((b,idx)=>{
+    b.disabled = true;
+    if(idx === q.correct) b.classList.add('correct');
+    if(idx === i && !isCorrect) b.classList.add('wrong');
+  });
+  // tradução + furigana sempre revelados após responder (certo ou errado)
+  revealTranslation(q);
+
+  let base = 0, bonus = 0;
+  if(isCorrect){
+    playSound('ok');
+    if(graceUsed){
+      base = POINTS_GRACE; bonus = 0; // prorrogação: 15 pts fixos, combo congelado, sem bônus de timer
+    } else {
+      streak++;
+      if(streak > bestStreak) bestStreak = streak;
+      base = hintUsed ? POINTS_HINT : POINTS_FULL;
+      bonus = streakBonusFor(streak);
+      timerDuration = Math.min(timerDuration + TIMER_BONUS, TIMER_MAX);
+    }
+  } else {
+    playSound('bad');
+    streak = 0;
+    timerDuration = TIMER_BASE;
+  }
+  const points = base + bonus;
+  answers.push({correct:isCorrect, cat:q.cat, points, usedHint:hintUsed, base, streakBonus:bonus, timedOut:false, graced:graceUsed});
+
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback show ' + (isCorrect ? 'ok' : 'bad');
+  let msg;
+  if(isCorrect && graceUsed){
+    msg = `<span class="pts">+${points} pontos</span> (prorrogação — sem bônus de combo)`;
+  } else if(isCorrect){
+    msg = `<span class="pts">+${points} pontos</span> (${base} base${hintUsed?' com dica':''}${bonus?` + ${bonus} combo x${streak}`:''}) · timer agora: ${timerDuration}s`;
+  } else {
+    msg = `<span class="pts">+0 pontos</span> · combo zerado · timer de volta a ${TIMER_BASE}s`;
+  }
+  fb.innerHTML = `<strong>${isCorrect ? '正解！ Correto!' : '不正解。'}</strong> ${msg}<br>${q.exp}`;
+  document.getElementById('nextBtn').classList.add('show');
+}
+
+quizArea.addEventListener('click', e=>{
+  if(e.target && e.target.id === 'nextBtn'){
+    current++;
+    if(current < quizList.length) renderQuestion();
+    else finishQuiz();
+  }
+});
+
+function levelFor(pct){
+  if(pct >= 80) return {label:'alto', cls:'lvl-alto', color:'var(--bamboo)'};
+  if(pct >= 50) return {label:'médio', cls:'lvl-medio', color:'var(--amber)'};
+  return {label:'baixo', cls:'lvl-baixo', color:'var(--sumi-red)'};
+}
+
+function computeCategoryStats(answerList){
+  const stats = {};
+  answerList.forEach(a=>{
+    if(!stats[a.cat]) stats[a.cat] = {correct:0, total:0, points:0};
+    stats[a.cat].total++;
+    stats[a.cat].points += a.points;
+    if(a.correct) stats[a.cat].correct++;
+  });
+  return stats;
+}
+
+async function finishQuiz(){
+  clearInterval(timerInterval);
+  const correctCount = answers.filter(a=>a.correct).length;
+  const total = quizList.length;
+  const pct = Math.round((correctCount/total)*100);
+  const totalPoints = currentScore();
+  const hintCount = answers.filter(a=>a.usedHint).length;
+  const timeoutCount = answers.filter(a=>a.timedOut).length;
+  const comboPoints = answers.reduce((s,a)=>s+a.streakBonus,0);
+  const catStats = computeCategoryStats(answers);
+
+  let history = [];
+  try{
+    const res = await window.storage.get(STORAGE_KEY, false);
+    if(res && res.value) history = JSON.parse(res.value);
+  }catch(e){ history = []; }
+
+  const attempt = {
+    date: new Date().toISOString(),
+    score: correctCount, total, pct,
+    totalPoints, hintCount, timeoutCount, bestStreak, comboPoints,
+    catStats,
+    wrongDetails: quizList.map((q,i)=>({q, ok:answers[i].correct, to:answers[i].timedOut})).filter(x=>!x.ok)
+      .map(x=>({cat:x.q.cat, text:x.q.text, tr:x.q.tr, correctOpt:x.q.opts[x.q.correct], exp:x.q.exp, timedOut:x.to}))
+  };
+  history.push(attempt);
+
+  let saveError = false;
+  try{ await window.storage.set(STORAGE_KEY, JSON.stringify(history), false); }
+  catch(e){ saveError = true; }
+
+  renderResult(attempt, history, saveError);
+}
+
+function aggregateCategoryStats(history){
+  const agg = {};
+  history.forEach(h=>{
+    Object.keys(h.catStats).forEach(cat=>{
+      if(!agg[cat]) agg[cat] = {correct:0, total:0, points:0};
+      agg[cat].correct += h.catStats[cat].correct;
+      agg[cat].total += h.catStats[cat].total;
+      agg[cat].points += h.catStats[cat].points || 0;
+    });
+  });
+  return agg;
+}
+
+function renderResult(attempt, history, saveError){
+  document.body.classList.remove('in-quiz');
+  const sealLabel = attempt.pct >= 80 ? '合格' : (attempt.pct >= 50 ? '良' : '再挑戦');
+  const aggStats = aggregateCategoryStats(history);
+
+  const catRows = Object.keys(aggStats).map(cat=>{
+    const s = aggStats[cat];
+    const p = Math.round((s.correct/s.total)*100);
+    return {cat, pct:p, correct:s.correct, total:s.total};
+  }).sort((a,b)=>a.pct-b.pct);
+
+  let html = `<div class="card result">
+    <div class="seal"><span>${sealLabel}</span></div>
+    <h2>${attempt.score} / ${attempt.total} 正解</h2>
+    <div class="score-line">Aproveitamento nesta rodada: ${attempt.pct}% ${history.length>1 ? '· '+history.length+'ª tentativa registrada' : ''}</div>
+
+    <div class="points-summary">
+      <div class="points-big"><div class="num">${attempt.totalPoints}</div><div class="lbl">PONTOS TOTAIS</div></div>
+      <div class="points-small"><div class="num">🔥 ${attempt.bestStreak}</div><div class="lbl">melhor combo</div></div>
+      <div class="points-small"><div class="num">+${attempt.comboPoints}</div><div class="lbl">pts de combo</div></div>
+      <div class="points-small"><div class="num">${attempt.hintCount}</div><div class="lbl">com dica</div></div>
+      <div class="points-small"><div class="num">${attempt.timeoutCount}</div><div class="lbl">tempo esgotado</div></div>
+    </div>
+
+    <div class="section-title">📊 Domínio por partícula (acumulado, todas as rodadas)</div>`;
+
+  catRows.forEach(r=>{
+    const lvl = levelFor(r.pct);
+    html += `<div class="mastery-row">
+      <div class="m-glyph">${r.cat}</div>
+      <div class="m-name">${r.correct}/${r.total}</div>
+      <div class="m-bar-bg"><div class="m-bar-fill" style="width:${r.pct}%; background:${lvl.color}"></div></div>
+      <div class="m-pct">${r.pct}%</div>
+      <div class="m-level ${lvl.cls}">${lvl.label}</div>
+    </div>`;
+  });
+
+  const weakest = catRows.slice(0,3).filter(r=>r.pct<80);
+  if(weakest.length){
+    html += `<div class="weak-callout"><b>Foco recomendado:</b> suas maiores dificuldades são em <b>${weakest.map(w=>w.cat).join(', ')}</b>. Revise a cola e jogue rodadas rápidas focando em manter o combo nessas categorias.</div>`;
+  } else {
+    html += `<div class="weak-callout"><b>Ótimo domínio geral!</b> Todas as categorias estão em nível alto. Considere avançar para partículas de nível N4.</div>`;
+  }
+
+  if(attempt.wrongDetails.length){
+    const shown = attempt.wrongDetails.slice(0, 15);
+    html += `<div class="section-title">✗ Revisão dos erros desta rodada${attempt.wrongDetails.length>15 ? ` (15 de ${attempt.wrongDetails.length})` : ''}</div><div class="review-list">`;
+    shown.forEach(w=>{
+      html += `<div class="review-item">
+        <div class="rline1">${rubyfy(w.text).replace('___', `【${w.correctOpt}】`)} <span style="color:var(--ink-soft); font-weight:400;">— ${w.tr}${w.timedOut ? ' ⏱️ (tempo esgotado)' : ''}</span></div>
+        <div class="rline2">${w.exp}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  html += `<div class="section-title">🕐 Histórico de rodadas (${history.length})</div>`;
+  if(history.length){
+    history.slice().reverse().slice(0,8).forEach(h=>{
+      const d = new Date(h.date);
+      const dateStr = d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'})+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+      html += `<div class="history-row"><span>${dateStr} · ${h.total}q</span><div class="bar-bg"><div class="bar-fill" style="width:${h.pct}%"></div></div><span class="pct">${h.totalPoints} pts</span></div>`;
+    });
+  } else {
+    html += `<div class="empty-note">Nenhuma rodada anterior registrada.</div>`;
+  }
+
+  if(history.length>1){
+    const avgPct = Math.round(history.reduce((s,h)=>s+h.pct,0)/history.length);
+    const bestEver = Math.max(...history.map(h=>h.bestStreak||0));
+    html += `<div class="tip-box">Média em ${history.length} rodadas: <b>${avgPct}%</b> de acerto. Recorde de combo: <b>🔥 ${bestEver}</b>. ${avgPct<60 ? 'Sugestão: revise a cola antes da próxima rodada.' : 'Bom progresso — jogue sem dica e mantenha o combo para maximizar pontos!'}</div>`;
+  }
+
+  if(saveError){
+    html += `<div class="tip-box">⚠️ Não foi possível salvar este resultado no histórico.</div>`;
+  }
+
+  html += `<br><button class="restart-btn" id="restartBtn">もう一度 — Nova rodada</button>
+  </div>`;
+
+  quizArea.innerHTML = html;
+  document.getElementById('restartBtn').addEventListener('click', renderStart);
+}
+
+renderStart();
+</script>
+</body>
+</html>
